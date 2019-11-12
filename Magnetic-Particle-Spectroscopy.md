@@ -1,0 +1,13 @@
+# Overview
+## Motivation & Goal
+The goal of this project is to create a design for a simple, cheap, and conveniently packaged MPS system that can be constructed and implemented in any MPI or SPION lab. There are *many* MPS systems talked about in publications, and many others available for purchase, yet compiling information from literature into a functioning design can be difficult (especially if the lab's focus isn't hardware), and purchasing one can be cost-prohibitive. 
+
+## System Layout
+
+The MPS system has three major divisions - a [transmit (Tx) system](MPS-Tx), a [receive (Rx) system](MPS-Rx), and the [DC-bias system](MPS-DC-Bias). Unlike the MPI imager we describe, this MPS device has no major moving mechanical parts or FFL magnets. With the transmit system there is a filter that has been designed to be flexible with respect to it's tuning to allow for easy switching between drive frequency ranges similar to (1). On the Rx side, we have the gradiometer coil, a home-built pre-amplifier designed around the [INA217](http://www.ti.com/lit/ds/symlink/ina217.pdf). We don't employ an Rx filter to maximize flexibility regarding drive frequency.
+
+## System Operation
+As of now, there are two primary operation modes, a [spectroscopy mode](MPS-Spectroscopy) giving the system its name but also a [magnetometry mode](MPS-Magnetometry) where. In the spectroscopy mode, the user drives particles within the Rx coil into saturation with a high amplitude AC signal and looks at the resulting frequency spectra. With magnetometry, the goal is to superimpose a high amplitude near-DC signal with a lower amplitude AC field at the drive frequency; in this mode, the signal is recorded at the drive frequency with the signal amplitude being proportional to the magnetic susceptibility of the particles at that particular magnetic dc-bias.
+
+### Citations
+     (1) A. Behrends et al., Introducing a frequency-tunable magnetic particle spectrometer, 2015
