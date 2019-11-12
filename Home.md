@@ -1,5 +1,5 @@
-# *The OpenMPI Project*
-Welcome to 'The OpenMPI Project' administered by the Magnetic Resonance Physics and Instrumentation Group’s Magnetic Particle Imaging (MPI) team. Within this website are descriptions of many of the MPI systems developed by our team and accompanying discussion on the rationale for the design each project. The motivation for building an open-source platform is that we believe the most efficient way for the modality to develop is by freely sharing information and lowering the threshold for new investigators to enter the field by sharing imager designs. We have benefited from the support of other groups and hope this will aide other new (or established) labs. In the spirit of the project we encourage groups to reach out to the primary authors of this site with contributions, critiques, and any questions.
+# *The Open-Source MPI Project*
+Welcome to 'The Open-Source MPI'(OS-MPI) project administered by the Magnetic Resonance Physics and Instrumentation Group’s Magnetic Particle Imaging (MPI) team. Within this website are descriptions of many of the MPI systems developed by our team and accompanying discussion on the rationale for the design each project. The motivation for building an open-source platform is that we believe the most efficient way for the modality to develop is by freely sharing information and lowering the threshold for new investigators to enter the field by sharing imager designs. We have benefited from the support of other groups and hope this will aide other new (or established) labs. In the spirit of the project we encourage groups to reach out to the primary authors of this site with contributions, critiques, and any questions.
 
 The projects which are listed (so far) are:
 
@@ -10,7 +10,7 @@ The projects which are listed (so far) are:
 
 * [**Magnetic Particle Spectroscopy**](Magnetic_Particle_Spectroscopy)
 
-    The MPS system was designed as a cheap, convenient method of characterizing particles for general lab use and reconstruction of images. Though this project is currently under construction, it will be updated as designs are finished and more results are acquired.
+    The MPS system was designed as a cheap, convenient method of characterizing particles for general lab use and reconstruction of images. This project is currently under construction, it will be updated as designs are finished and more results are acquired, but as of now, the system is functioning well in magnetometry mode. 
 
 * [**Magnet Winding Jig**](Magnet_Winding_Jig)
 
