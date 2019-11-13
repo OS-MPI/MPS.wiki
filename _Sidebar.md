@@ -1,3 +1,6 @@
+[**OS-MPI Home**](https://github.com/OS-MPI/OS-MPI-Main/wiki)
+* [Navigation help](https://github.com/OS-MPI/OS-MPI-Main/wiki/Navigation)
+
 [**Small-bore Imager**](https://github.com/OS-MPI/Small-Bore-Imager/wiki)
 * [Electrical Design](https://github.com/OS-MPI/Small-Bore-Imager/wiki/Small_Bore_Imager_Electrical)
     * [Shift Coils](https://github.com/OS-MPI/Small-Bore-Imager/wiki/MPI_Shift_Coils)
