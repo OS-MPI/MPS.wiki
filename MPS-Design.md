@@ -2,12 +2,44 @@
 
 The mechanical design of the MPS system is rather self-explanatory and flexible. Within the design, there are some notes which may not be immediately obvious, though, so this page will focus on the finer points. First, the symmetry of the coils in the bore plays a role in ensuring the fields generated due to the inevitable eddy currents are symmetric. While this may seem obvious, the implications are subtle and quickly diverge into the electrical design, but alas they are discussed here. The spatial distribution of the eddy currents is frequency-dependent, thus if you perfectly locate your gradiometer Rx coil to cancel out the fundamental frequency feedthrough, in an asymmetric system you will *not* be positioned to ideally cancel out higher harmonics due to their different spatial maps. Below is a figure of a simple coil in an asymmetric copper tube at 1MHz showing an obvious asymmetry in the field with the |B| being ~5% different at each end of the solenoid (the simulation files are included in the project repository). 
 
-Another (more mechanical) point is the sample holder's rigidity. The shape of the actual sample holder should, of course, be modified to accommodate whatever you are planning to scan, but keep in mind that if you include a long cantilevered beam, it will have the tendency to slowly oscillate (proportional to the length^(-2)) which will impart a sinusoidal variation in your signal if the beam has not settled. 
+Another (more mechanical) point is the sample holder's rigidity. The shape of the actual sample holder should, of course, be modified to accommodate whatever you are planning to scan, but keep in mind that if you include a long cantilevered beam, it will have the tendency to slowly oscillate which will impart a sinusoidal variation in your signal if the beam has not settled. 
 
 Lastly, we have a stepper motor built in to put the same in to a reliable location or get 1D sensitivity maps of our system, but it is important to utilize the "sleep" or "enable" functionality included in the motor driver so there is no current going through the driver (which is quite noisy) when you are sampling. This is a general note that should be included in the many stepper motors across the imager too.
 
 # Electrical Design
 
+The design of the MPS system was largely built around pragmatism and cost efficiency. The components are generally cheap and replaceable for two major reasons, first in the spirit of the project we hoped by keeping it cheap and simple it would be more accessible, the other is that accidents happen and in that case it is easier to replace a $2 audio amplifier than a $2000 one. There is a performance compromise in the form of bandwidth and harmonic distortion on the transmit end and noise performance on the receive end. But the context being a spectrometer is important as well, because there is no temporal limitations -- so in the case of low SNR, you can average for longer (taking note that SNR is proportional to the square root of time measured). Also because it is a spectrometer, typically it is not going to particle concentration limited unless that is what you are studying ([Panagiotopoulos et al.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4411024/) suggests that significant dilutions affect physical properties in the context of MPS.(1))
+
 ## Coil Design
 
+There are three main coils in the signal chain of this system each with an associated amplifier.
+
+### [Transmit Coils](MPS-Tx)
+The Tx coils are designed for high fidelity, high frequency, homogeneous field production. Each one of these factors played a role in the design. 
+* The high fidelity came into play with the amplifier selection, as the fidelity (often quoted as "THD+N" meaning "total harmonic distortion + noise". We selected the [Apex PA12A](https://www.apexanalog.com/products/pa12.html) for its high power capacity (10A which would be ~20mT with our drive coil) as well as the low THD+N. This power op-amp is quoted with ~0.3% THD at relevant frequencies and power levels, which when combined with our Tx filter is sufficient to limit the feedthrough to insignificant levels. This power op-amp is also quite cheap at $114 from Digikey at the time of writing. 
+* The high frequency of the Tx coil is important for the wire selection, which we used Litz wire to keep the AC impedance as low as possible. 
+* The homogeneity was a consideration when looking at the pairwise design of the Tx and Rx coils. We elected to have the edges of the Rx coil be within 95% of the maximum B-field amplitude within the coil. High homogeneity both allows for easier drive field feedthrough, and as Panagiotopoulos et al also mentions, inhomogeneity can excite particles differently causing errors with interpretation. Although with a longer drive coil comes more energy required and thus it becomes harder to drive it with a simple amplifier. 
+The two figures below show A) field maps down the center axis of the drive solenoid, and B) the required length of the gradiometer if it is within 95% of the maximum of the drive field. 
+<img src="Figures_For_Wiki/Electrical/Drive_Fields_3cm_To_10cm.jpg">
+<img src="Figures_For_Wiki/Electrical/NeededGradLength.jpg">
+
+2. [Receive Coils](MPS-Rx)
+Optimizing the Rx coils is a challenge still being investigated. But there are two thoughts which seem to prevail. One philosophy supports using litz wire low impedance Rx, yet inherently this is going to result in a minimal number of turns because Litz isn't spatially efficient (1,2 are two examples). On the other hand, you can use thin (~0.1mm) wire and get *many* turns and because emf is proportional to turn count you increase your signal. With the high turn approach you simultaneously increase resistance linearly. This signal gain but resistnace increase come to into play when looking at the resultant SNR because [thermal coil noise](https://en.wikipedia.org/wiki/Johnson–Nyquist_noise) is proportional to the square root of resistance it seems like a win to add more turns? The SPaQ uses this approach(3). An approach which may be successful is by calculating the length of wire which would cause the noise from the coils to be equal to noise from the pre-amp (for the INA217 it is ~4nV/sqrt(Hz)) and winding the coil with that length of wire. Luckily, once you have a working spectrometer it is really easy to swap out Rx coils and try it out! 
+
+3. [DC Biasing Coils](MPS-DC-Bias)
+
+These coils are very important in keeping the cost and simplicity of the system down and are essential for magnetometry mode. The thought behind these coils is that a 10Hz (or so) field has *much* different requirements than a high fidelity 25kHz signal, so why combine them? By using 20AWG magnet wire with enough turns to match it to an [inexpensive audio amplifier, the TDA7391](https://www.digikey.com/products/en?keywords=497-2176-5-ND%20), which in our case was ~300 turns, you can get this "DC biasing" (perhaps "Near-DC" is a more fitting name?) field for about $20 of wire and $4 for an amplifier. Plus by doing this, you take less stress off of the PA12A which results in better noise performance. To prevent any noise from this coil from interfering with the Tx/Rx system, we employ a thick-walled copper tube between the biasing coils and the Tx/Rx coils. The tube acts as a shield for high frequency components via eddy current cancellation, but doesn't substantially diminish the efficacy of the low frequency components. 
+To eliminate the heating issue, we separate every two layers of this coil with spacers, the innermost layer is cooled by the copper tube which acts as a heat sink and the other layers act as "fins" that let passive airflow to cool them off. See the rendering below. Otherwise with that many layers heat may build up over time between layers. The amplifier can be cooled either by a small water block on its heat sink or a commercial heat sink. 
+
+<img src="Figures_For_Wiki/Electrical/DC_Bias_Coil_Explicit.png">
+
+
+
+
 ## Filter Design
+
+
+### Citations
+     (1) N. Panagiotopoulos, Magnetic particle imaging: Current developments and future directions, 2015
+     (2) A. Malhotra, Tracking the Growth of Superparamagnetic Nanoparticles with an In-Situ Magnetic Particle Spectrometer (INSPECT)
+     (3) M. Van De Loosdrecht, A novel characterization technique for superparamagnetic iron oxide nanoparticles: The superparamagnetic quantifier, compared with magnetic particle spectroscopy, 2019
