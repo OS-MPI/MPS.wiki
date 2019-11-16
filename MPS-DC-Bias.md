@@ -16,9 +16,25 @@ The length of the coil is somewhat pre-determined by the Rx coil geometry, which
 
 ### Turn count, N
 
-Before getting into the design discussion it is worth noting that turn *count* is perhaps not the right variable to optimize rather it is the turn *density* that is the number of turns per axial distance along the solenoid. But as discussed before, that has been already determined so they are one and the same.
-With that out of the way, the turn count is inseparably coupled to the wire diameter, and for all intents and purposes needs to be determined together. To do this we wrote a MATLAB script which given a current limit and length determined the "ideal" wire.
-What the script does is first calculates the length of wire needed to math the 3.3 Ohms which the amplifier specifies is the max-power load in the datasheet, and from there the script determines the number of turns for that length of wire, discretizes that into pairs of layers, calculates the field from a given layer, and then repeats the process for multiple wire thicknesses. By knowing the approximate cost of wire (based on ~15 USD per pound) we can also approximate the cost of the DC biasing coil. Below is a set of figures from this script. 
+Before getting into the design discussion it is worth noting that turn *count* is perhaps not the right variable to optimize rather it is the turn *density* that is the number of turns per axial distance along the solenoid. But as discussed before, the length has been already determined so they are one and the same.
+With that out of the way, the turn count is inseparably coupled to the wire diameter, and for all intents and purposes needs to be determined together. To do this we wrote a MATLAB script which given a current limit and length determines the "ideal" wire.
+What the script does is first calculates the length of wire needed to match the 3.3 Ohms which the amplifier specifies is the max-power load in the datasheet, and from there the script determines the number of turns for that length of wire, discretizes that into pairs of layers, calculates the field from a given layer, and then repeats the process for multiple wire thicknesses. In the script there is an option to space out every two layers with an air gap to enable airflow. By knowing the approximate cost of wire (based on ~15 USD per pound) we can also approximate the cost of the DC biasing coil. Below is a set of figures from this script. 
+
+
+<img src="Figures_For_Wiki/Electrical/Field_Eachlayer_3mmGap_1mmWire.png">
+
+This figure shows the field contribution for each layer of the solenoid.
+
+<img src="Figures_For_Wiki/Electrical/Field_At_Sample.png">
+
+This figure shows what the field is at the "sample location" which can be selected within the script.
+
+
+<img src="Figures_For_Wiki/Electrical/Approx_Coil_Cost.png">
+
+Finally, this figure shows the cost of the DC bias coil as the wire diameter, and as expected the cost dramatically rises as diameter goes up. (The cost is likely much higher if you buy in small quantities).
+
+
 
 
 ## Fabrication
