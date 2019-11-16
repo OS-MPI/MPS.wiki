@@ -49,5 +49,7 @@ The rationale for these boundaries being on the surface with free convection you
 
 <img src="Figures_For_Wiki/Simulations/Thermal/8Layers_3mmSpace_Simplified.PNG">
 
-<img src="Figures_For_Wiki/Simulations/Thermal/8Layers_0.1mmSpace_Simplified.PNG
+<img src="Figures_For_Wiki/Simulations/Thermal/8Layers_0.1mmSpace_Simplified.PNG">
+
+From this it is clear the air gaps limit the steady-state temperature, but in both cases at steady state they would be extremely hot therefore this system can only be driven at low duty cycles if 5A are circulated at DC (so closer to 7A AC). There are profound limitations of this model, and some major assumptions that were made along the way, despite this it serves to illustrate our design's ability to passively dissipate heat. This design would be *far* more effective at heat dissipation if a fan was employed to blow air through the fin-shaped layers (the fan would cause a lot of electrical noise, so there would need to be a relay which turns it off during acquisition).
 
