@@ -16,8 +16,9 @@ The length of the coil is somewhat pre-determined by the Rx coil geometry, which
 
 ### Turn count, N
 
-Before getting into the design discussion it is worth noting that turn *count* is perhaps not the right variable to optimize rather it is the turn *density* that is the number of turns per axial distance along the solenoid. But as desicussed before, that has been already determined so they are one and the same.
-With that out of the way, the turn count is inseparably coupled to the wire diameter, and for all intents and purposes need to be determined together. To do this we wrote a MATLAB script which given a current limit and length determined the "ideal" wire. 
+Before getting into the design discussion it is worth noting that turn *count* is perhaps not the right variable to optimize rather it is the turn *density* that is the number of turns per axial distance along the solenoid. But as discussed before, that has been already determined so they are one and the same.
+With that out of the way, the turn count is inseparably coupled to the wire diameter, and for all intents and purposes needs to be determined together. To do this we wrote a MATLAB script which given a current limit and length determined the "ideal" wire.
+What the script does is first calculates the length of wire needed to math the 3.3 Ohms which the amplifier specifies is the max-power load in the datasheet, and from there the script determines the number of turns for that length of wire, discretizes that into pairs of layers, calculates the field from a given layer, and then repeats the process for multiple wire thicknesses. By knowing the approximate cost of wire (based on ~15 USD per pound) we can also approximate the cost of the DC biasing coil. Below is a set of figures from this script. 
 
 
 ## Fabrication
