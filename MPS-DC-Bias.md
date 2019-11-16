@@ -8,7 +8,7 @@ For the design, there are a few primary desisions which must be made, among thes
 
 ### Wire diameter
 
-This point is discussed in every coil design so as to not belabor the discussion from the parent page on [the overall MPS system design](MPS-design), I'll leave it at thinner wire is more resistive, but higher turn density. In thermally limited cases, the resistance (and thus power density) is the driving factor. In this case, we are limited by the amplifier's limit at ~5A so turn density wins out and we go with a thinner, 20AWG (0.81mm) wire. A more generalized disucssion is in the turn count section, though. 
+This point is discussed in every coil design so as to not belabor the discussion from the parent page on [the overall MPS system design](MPS-design), I'll leave it at this: thinner wire is more resistive, but higher turn density. In thermally limited cases, the resistance (and thus power density) is the driving factor. In this case, we are limited by the amplifier's limit at ~5A so turn density wins out and we go with a thinner wire. A more generalized disucssion is in the turn count section, though. 
 
 ### The length of the coil
 
@@ -40,3 +40,14 @@ Finally, this figure shows the cost of the DC bias coil as the wire diameter, an
 ## Fabrication
 
 ## Thermal considerations
+
+The purpose of these coils is to produce high amplitude field so inherently the will get hot if used at high duty cycles. To mitigate this we designed in air gaps thus increasing the surface area of the coil. To model this and attempt to verify this design theory I used a simplified cross section of the coil and assumed radial symmetry. Each layer is considered a solid bar of copper with uniform power density from the MATLAB script described above. The boundaries are depicted in the illustrations below: 
+
+<img src="Figures_For_Wiki/Simulations/Thermal/8Layers_3mmSpace_Simplified_BoundaryCond.PNG">
+
+The rationale for these boundaries being on the surface with free convection you shouldn't expect high values for the heat transfer coefficient, and the green boundary (air-air interface) was included to ensure that the model didn't presume the surrounding air was perfectly stationary. Some air in the simulation is necessary, and this is because each layer (even those without the intentional air gap) has some air in between because we are using round magnet wire. The modeling software has trouble when the wires are explicitly modeled. In the case that there are no gaps between layers (minus the 0.1mm air gap) there is no convection except on the top surface of the outermost layer and the copper tube. Here are the results:
+
+<img src="Figures_For_Wiki/Simulations/Thermal/8Layers_3mmSpace_Simplified.PNG">
+
+<img src="Figures_For_Wiki/Simulations/Thermal/8Layers_0.1mmSpace_Simplified.PNG
+
