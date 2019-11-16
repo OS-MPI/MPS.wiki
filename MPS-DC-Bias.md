@@ -31,7 +31,9 @@ This figure shows what the field is at the "sample location" which can be select
 
 
 <img src="Figures_For_Wiki/Electrical/Approx_Coil_Cost.png">
-Finally, this figure shows the cost of the DC bias coil as the wire diameter, and as expected the cost dramatically rises as diameter goes up.
+
+Finally, this figure shows the cost of the DC bias coil as the wire diameter, and as expected the cost dramatically rises as diameter goes up. (The cost is likely much higher if you buy in small quantities).
+
 
 
 
