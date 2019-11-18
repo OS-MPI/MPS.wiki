@@ -24,8 +24,15 @@ The Tx coils are designed for high fidelity, high frequency, homogeneous field p
 * The high frequency of the Tx coil is important for the wire selection, which we used Litz wire to keep the AC impedance as low as possible. 
 * The homogeneity was a consideration when looking at the pairwise design of the Tx and Rx coils. We elected to have the edges of the Rx coil be within 95% of the maximum B-field amplitude within the coil. High homogeneity both allows for easier drive field feedthrough, and as Panagiotopoulos et al also mentions, inhomogeneity can excite particles differently causing errors with interpretation. Although with a longer drive coil comes more energy required and thus it becomes harder to drive it with a simple amplifier. 
 The two figures below show A) field maps down the center axis of the drive solenoid, and B) the required length of the gradiometer if it is within 95% of the maximum of the drive field. 
+
 <img src="Figures_For_Wiki/Electrical/Drive_Fields_3cm_To_10cm.jpg">
+
+***Figure 2:** The axial field magnitudes for a variety of drive coil lengths. Each of these coils simulated has the samed turn density (~1turn/mm) and two layers.*
+
 <img src="Figures_For_Wiki/Electrical/NeededGradLength.jpg">
+
+***Figure 3:** The maximum gradiometer length if the ends of the gradiometer are constrained to be within 95% of |B| max.*
+
 
 2. [Receive Coils](MPS-Rx)
 Optimizing the Rx coils is a challenge still being investigated. But there are two thoughts which seem to prevail. One philosophy supports using litz wire low impedance Rx, yet inherently this is going to result in a minimal number of turns because Litz isn't spatially efficient (1,2 are two examples). On the other hand, you can use thin (~0.1mm) wire and get *many* turns and because emf is proportional to turn count you increase your signal. With the high turn approach you simultaneously increase resistance linearly. This signal gain but resistnace increase come to into play when looking at the resultant SNR because [thermal coil noise](https://en.wikipedia.org/wiki/Johnson–Nyquist_noise) is proportional to the square root of resistance it seems like a win to add more turns? The SPaQ uses this approach(3). An approach which may be successful is by calculating the length of wire which would cause the noise from the coils to be equal to noise from the pre-amp (for the INA217 it is ~4nV/sqrt(Hz)) and winding the coil with that length of wire. Luckily, once you have a working spectrometer it is really easy to swap out Rx coils and try it out! 
