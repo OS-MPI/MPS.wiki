@@ -4,7 +4,7 @@ The mechanical design of the MPS system is rather flexible though there are some
 
 <img src="Figures_For_Wiki/Simulations/Electrical/Symmetry_Sims_Figure.png">
 
-*Figure 1:* An example of the fields produced by a solenoid asymmetrically located in a copper tube. The coil geometry is arbitrary, and the frequency is 1MHz to clearly illustrate the asymmetric field pattern.
+***Figure 1:** An example of the fields produced by a solenoid asymmetrically located in a copper tube. The coil geometry is arbitrary, and the frequency is 1MHz to clearly illustrate the asymmetric field pattern.*
 
 Another point is the sample holder's rigidity. The shape of the actual sample holder should, of course, be modified to accommodate whatever you are planning to scan, but keep in mind that if you include a long cantilevered beam, it will have the tendency to slowly oscillate which will impart a sinusoidal variation in your signal if the beam has not settled. 
 
