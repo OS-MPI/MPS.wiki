@@ -12,8 +12,10 @@
 
 [**Magnetic Particle Spectroscopy**](https://github.com/OS-MPI/MPS/wiki)
 * [System Design](https://github.com/OS-MPI/MPS/wiki/MPS-Design)
+* [Modes of Operation](https://github.com/OS-MPI/MPS/wiki/Modes-of-operation)
 * [MPS Spectroscopy](https://github.com/OS-MPI/MPS/wiki/MPS-Spectroscopy)
 * [MPS Magnetometry](https://github.com/OS-MPI/MPS/wiki/MPS-Magnetometry)
+* [MPS Magnetometry](https://github.com/OS-MPI/MPS/wiki/MPS-Relaxometry)
 
 [**Magnet Winding Jig**](https://github.com/OS-MPI/Winding-Jig/wiki)
 
