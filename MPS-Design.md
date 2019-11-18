@@ -3,6 +3,7 @@
 The mechanical design of the MPS system is rather flexible though there are some notes which may not be immediately obvious. This page will focus on the finer points. First, the symmetry of the coils in the bore plays a role in ensuring the fields generated due to the inevitable eddy currents are symmetric. The spatial distribution of the eddy currents is frequency-dependent, thus if you locate your gradiometer Rx coil to cancel out the drive frequency feedthrough, in an asymmetric system you will *not* be positioned to ideally cancel out higher harmonics due to their different spatial maps. Below is a figure of a simple coil in an asymmetric copper tube at 1MHz showing an obvious asymmetry in the field with the |B| being ~5% different at each end of the solenoid (the simulation files are included in the project repository). 
 
 <img src="Figures_For_Wiki/Simulations/Electrical/Symmetry_Sims_Figure.png">
+*Figure 1:* An example of the fields produced by a solenoid asymmetrically located in a copper tube. The coil geometry is arbitrary, and the frequency is 1MHz to clearly illustrate the asymmetric field pattern.
 
 Another point is the sample holder's rigidity. The shape of the actual sample holder should, of course, be modified to accommodate whatever you are planning to scan, but keep in mind that if you include a long cantilevered beam, it will have the tendency to slowly oscillate which will impart a sinusoidal variation in your signal if the beam has not settled. 
 
