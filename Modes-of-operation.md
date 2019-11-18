@@ -5,7 +5,7 @@ The purpose of this apparatus is to characterize particles. An immediate difficu
 ## Depictions of modes
 
 
-<img src="Figures_For_Wiki/Simulations/Electrical/Spect_Langevin_Fourier.png">
+<img src="Figures_For_Wiki/Simulations/Electrical/Spect_Langevin_Fourier">
 
 *Figure 1* Left: An illustration of the Fourier transform of the excitation waveform showing in spectroscopy mode the system operates by employing a high amplitude, high-frequency wave to excite the particles. Right: The region of the magnetization curve that the particles are driven through.
 
@@ -13,7 +13,7 @@ The purpose of this apparatus is to characterize particles. An immediate difficu
 
 *Figure 2* Left: An illustration of the Fourier transform of the excitation waveform showing in magnetometry mode the system operates by employing a low amplitude, high-frequency wave to excite the particles with a second low frequency, high amplitude field superimposed. Right: A select set of regions of the magnetization which particles would be driven through in "magnetometry mode". Because the high-frequency component is very low amplitude you can make a linear approximation at any given section of the curve.
 
-<img src="Figures_For_Wiki/Simulations/Electrical/Relaxometry_Langevin_Fourier.png">
+<img src="Figures_For_Wiki/Simulations/Electrical/Relaxometry_Langevin_Fourier.PNG">
 
 *Figure 3* Left: An illustration of the Fourier transform of the excitation waveform showing in relaxometry mode the system operates by employing a high amplitude, high-frequency wave to excite the particles with a high amplitude near DC component superimposed. Right: An illustration of the particles being driven through large segments of the magnetization curve at any given time in this mode of operation which simulates the external fields the particles undergo during imaging.
 
