@@ -1,0 +1,1 @@
+This page in under construction. Like the "spectroscopy mode" there is a large body of literature discussing relaxometry. A recent paper with a clear discussion of the motivation and operation is [linked here](https://iopscience.iop.org/article/10.1088/1361-6560/aad97d/meta) if you want to read about it in the meantime.
