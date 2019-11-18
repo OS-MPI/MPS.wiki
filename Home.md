@@ -1,4 +1,4 @@
-# Overview
+#  **Overview**
 ## Motivation & Goal
 The goal of this project is to create a design for a simple, cheap, and conveniently packaged MPS system that can be constructed and implemented in any MPI or SPION lab. There are *many* MPS systems talked about in publications, and many others available for purchase, yet compiling information from literature into a functioning design can be difficult (especially if the lab's focus isn't hardware), and purchasing one can be cost-prohibitive. 
 
