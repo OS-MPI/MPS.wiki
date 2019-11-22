@@ -1,4 +1,5 @@
 #  **Overview**
+
 ## Motivation & Goal
 The goal of this project is to create a design for a simple, cheap, and conveniently packaged MPS system that can be constructed and implemented in any MPI or SPION lab. There are *many* MPS systems talked about in publications, and many others available for purchase, yet compiling information from literature into a functioning design can be difficult (especially if the lab's focus isn't hardware), and purchasing one can be cost-prohibitive. 
 
@@ -8,6 +9,9 @@ The MPS system has three major divisions - a [transmit (Tx) system](MPS-Tx), a [
 
 ## System Operation
 As of now, there are three primary operation modes, a [spectroscopy mode](MPS-Spectroscopy) giving the system its name, a [magnetometry mode](MPS-Magnetometry), and a [relaxometry mode](MPS-Relaxometry). In the spectroscopy mode, the user drives particles within the Rx coil into saturation with a high amplitude AC signal and looks at the resulting frequency spectra [see S. Biederer et al.,2009](https://iopscience.iop.org/article/10.1088/0022-3727/42/20/205007/meta)(2). With magnetometry, the goal is to superimpose a high amplitude near-DC signal with a lower amplitude AC field at the drive frequency; in this mode, the signal is recorded at the drive frequency with the signal amplitude being proportional to the magnetic susceptibility of the particles at that particular magnetic dc-bias. Finally, the relaxometry mode has been heavily employed in X-space reconstruction and essentially mimics the net fields on a discrete particle within an MPI's FOV by applying a high-frequency drive field at "normal imaging" amplitudes (5-20mT) and superimposing a near DC, high amplitude (>=30mT) bias field to mimic the gradient field's saturation effect. In "relaxometry mode" the non-linearities are used to elucidate the relaxation time constant of the particles. Relaxometry is described in detail by N. Garraud and colleagues [in this paper](https://iopscience.iop.org/article/10.1088/1361-6560/aad97d/meta). For further discussion on these modes see the [modes of operation page](MPS-Modes-of-operation).
+
+----
+*"The best material model for a cat is another, or preferably the same cat" - Rosenblueth & Wiener, Philosophy of Science, 1945*
 
 ### Citations
      (1) A. Behrends et al., Introducing a frequency-tunable magnetic particle spectrometer, 2015
