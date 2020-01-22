@@ -1,0 +1,52 @@
+# MPS Transmit
+
+## Overview
+The purpose of the transmit system, as the name implies, is to transmit the excitation waveform which in turn magnetizes the particles in such a way that generates the signal of interest. Typically, this is a sinusoidal wave ranging from 1kHz upwards of 70kHz (although 15-35kHz is a more standard range.) Exceptions include [Pulsed-excitation MPI](https://ieeexplore.ieee.org/abstract/document/8638846) (1) but for the purposes of this project we have limited the scope to sinusoidal excitation. To accomplish this three steps must occur, waveform generation and amplification, filtering, and finally the actual transmission.
+
+## Waveform Generation and Amplification
+
+Waveform generation is done with an analog output (AO) channel on the NI-DAQ (DAQ=Data acquisition board/console) [more on the DAQ selection](DAQ-Selection). Ideally it would be a differential output, though depending on the DAQ which is used, it may not be an option due to limited AO channels such as with the 6211, and in that case signal generation is done in a 'single-ended' configuration. The section of code which sends this wave is as follows (MATLAB):
+     function [data] = SendData(s,DriveAmp,BiasAmp,fs,PulseTime, fBias, fDrive)
+     timepts = 0:1/fs:PulseTime; %defining a time vector
+     DriveFunk = @(t) DriveAmp* sin(2*pi*fDrive*t); %Creating an "anonymous functions" which is sinusoidal at the drive freq
+     DriveData = DriveFunk(timepts); %Creating a vector representing the transmitted wave IN VOLTS
+     BiasFunk = @(t)BiasAmp*sin(2*pi*fBias*t);
+     BiasData = BiasFunk(timepts);
+     queueOutputData(s,[[DriveData 0 0 0 0]',[BiasData 0 0 0 0]']) %Queuing the data to be sent with trailing zeros ...
+     ...(we noticed that the NI-DAQ will stay at whatever the last value in the vector is, so if ends on a "1" when ...
+     ...the function ends it will fix the output at 1V and thus the amplifier will output 1V*~20dB or whatever the...
+     ...gain happens to be. Which is a great way to melt a coil. 
+     data = startForeground(s); %Simultaneous data transmission and collection
+
+
+end
+
+Now that the data has been sent to the amplifier, it brings up the question of which amplifier to use (briefly discussed in the overall design page). Firstly, we use the Apex PA12A as the "workhorse" amplifier for most normal operation in magnetometry mode, but to do other operations with it we have used the AE Techron 7548 which is orders of magnitude more robust, powerful, and costly. Some parameters to consider when selecting the amplifier are: 
+* Total power transfer and what thermal considerations are implied
+* THD+N (Total Harmonic Distortion + Noise)
+* Voltage Power Supply/Swing
+
+### Power Transfer
+
+This consideration is fairly straightforward in the sense that all amplifiers have a rating of X Watts, and beyond that it will either break or severely degrade. Yet, this rating is often heavily caveated. From the Apex PA12A datasheet:
+     "Rating delivered power is highly application dependent and therefore can be misleading  For example, the 125W internal dissipation rating of the PA12 could be expressed as an output rating of 250W for audio (sine wave) or as 440W if using a single ended DC load. Please note that all vendors rate maximum power using an infinite heatsink".  Read more [Here](https://www.apexanalog.com/resources/appnotes/an11u.pdf)
+
+Simultaneously, without these specified infinite heat sinks, you can approach the limits of the system by limiting the duty cycle (as is done with this system). With systems such as the Techron 7224/7548 or audio amplifiers like the Crown XTi 2002 (which we have used for the DC Bias) come with built in thermal regulation and takes the question out of this. 
+
+As with any amplifier, impedance matching is crucial to maximize power transfer. There have been innumerable written on the topic, but in short, if the load is very high impedance the amplifier is voltage limited, and too low impedance it will be current limited and somewhere in-between is an optimum (often quoted on the datasheet). 
+
+### THD+N 
+
+On amplifier datasheets there is typically a value which quantifies the linearity of the system as the Total Harmonic Distortion + Noise. With MPI primarily assessing the harmonic distortion due to particles, having a highly linear amplifier is of course essential. We have found a value of 0.1% to be sufficient because the filter attenuates the harmonic distortion by >40dB past that. The value for THD+N is both a function of frequency and power thus operating point is a consideration. 
+
+### Voltage Power Supply/Swing
+
+The power supplies for amplifiers such as the Techron or Crown are integrated but for other amplifiers such as the Apex PA12A they require external power. For the design of this drive system we use a single power supply (as opposed to dual supply. i.e. we provide +24V and GND, whereas dual power supply would be +12V/-12/GND). This has the advantage of being cheaper/perhaps more spatially efficient at the cost of a bit more complexity on the control circuitry. Implications and application notes are described in more detail [here](https://www.apexanalog.com/resources/appnotes/an21u.pdf). *at this point it is probably clear that I have reference the Apex application notes quite regularly. They are a great resource!*
+Another note when driving a load with an amplifier is to *not* give it too high voltage. Think of it this way, if you supply 48V and the load is 4 Ohms, and you want 2 Amps, Ohms law tells us that will be 8V-- the 40V needs to drop somewhere which means more power dissipation (heat) in the amplifier. For that reason we are (at the time of writing) using a 24V supply to allow a balance between range of current and heat. This is one of those application specific parameters, so it may be different if you plan to primarily run in spectroscopy mode, which requires high amplitude drive current. Because the Apex PA12A is not a "rail to rail" amplifier, it cannot drive loads to the supply voltage limits. From the datasheet, if you drive 3Amps, there will be a 2.3V drop from the positive supply and 3.8V drop from the negative supply. 
+ 
+
+
+
+
+#### Citations
+     * (1) Pulsed Excitation in Magnetic Particle Imaging, Z. Wei Tay et al. 2019
