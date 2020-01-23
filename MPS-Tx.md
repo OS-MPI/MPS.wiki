@@ -43,6 +43,14 @@ On amplifier datasheets there is typically a value which quantifies the linearit
 
 The power supplies for amplifiers such as the Techron or Crown are integrated but for other amplifiers such as the Apex PA12A they require external power. For the design of this drive system we use a single power supply (as opposed to dual supply. i.e. we provide +24V and GND, whereas dual power supply would be +12V/-12/GND). This has the advantage of being cheaper/perhaps more spatially efficient at the cost of a bit more complexity on the control circuitry. Implications and application notes are described in more detail [here](https://www.apexanalog.com/resources/appnotes/an21u.pdf). *at this point it is probably clear that I have reference the Apex application notes quite regularly. They are a great resource!*
 Another note when driving a load with an amplifier is to *not* give it too high voltage. Think of it this way, if you supply 48V and the load is 4 Ohms, and you want 2 Amps, Ohms law tells us that will be 8V-- the 40V needs to drop somewhere which means more power dissipation (heat) in the amplifier. For that reason we are (at the time of writing) using a 24V supply to allow a balance between range of current and heat. This is one of those application specific parameters, so it may be different if you plan to primarily run in spectroscopy mode, which requires high amplitude drive current. Because the Apex PA12A is not a "rail to rail" amplifier, it cannot drive loads to the supply voltage limits. From the datasheet, if you drive 3Amps, there will be a 2.3V drop from the positive supply and 3.8V drop from the negative supply. 
+
+### Other considerations
+
+The aforementioned parameters are just scratching the surface of what factors play roles in deciding which amplifier will be most well suited for this application. Obviously cost is an implied consideration given the suggested components (PA12A, Crown XTi 2002, Techron 7224) span nearly three orders of magnitude ($100, ~$700, ~$5k respectively). Bandwidth, common mode rejection, open-loop gain, etc. are all important parameters but as this is not an all-encompassing guide for amplifier design I would recommend [Analog Device's book on amplifiers](https://www.analog.com/en/education/education-library/amplifier-applications-guide.html) as one place to start.
+
+## The filter
+
+No signal, especially high-power waveforms, will be pure mono-harmonic sinusoids. Besides inherent noise, there is harmonic distortion on the order of 0.1%
  
 
 
