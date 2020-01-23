@@ -6,6 +6,7 @@ The purpose of the transmit system, as the name implies, is to transmit the exci
 ## Waveform Generation and Amplification
 
 Waveform generation is done with an analog output (AO) channel on the NI-DAQ (DAQ=Data acquisition board/console) [more on the DAQ selection](DAQ-Selection). Ideally it would be a differential output, though depending on the DAQ which is used, it may not be an option due to limited AO channels such as with the 6211, and in that case signal generation is done in a 'single-ended' configuration. The section of code which sends this wave is as follows (MATLAB):
+
      function [data] = SendData(s,DriveAmp,BiasAmp,fs,PulseTime, fBias, fDrive)
      timepts = 0:1/fs:PulseTime; %defining a time vector
      DriveFunk = @(t) DriveAmp* sin(2*pi*fDrive*t); %Creating an "anonymous functions" which is sinusoidal at the drive freq
@@ -17,9 +18,7 @@ Waveform generation is done with an analog output (AO) channel on the NI-DAQ (DA
      ...the function ends it will fix the output at 1V and thus the amplifier will output 1V*~20dB or whatever the...
      ...gain happens to be. Which is a great way to melt a coil. 
      data = startForeground(s); %Simultaneous data transmission and collection
-
-
-end
+     end
 
 Now that the data has been sent to the amplifier, it brings up the question of which amplifier to use (briefly discussed in the overall design page). Firstly, we use the Apex PA12A as the "workhorse" amplifier for most normal operation in magnetometry mode, but to do other operations with it we have used the AE Techron 7548 which is orders of magnitude more robust, powerful, and costly. Some parameters to consider when selecting the amplifier are: 
 * Total power transfer and what thermal considerations are implied
@@ -50,7 +49,13 @@ The aforementioned parameters are just scratching the surface of what factors pl
 
 ## The filter
 
-No signal, especially high-power waveforms, will be pure mono-harmonic sinusoids. Besides inherent noise, there is harmonic distortion on the order of 0.1%
+No signal, especially high-power waveforms, will be pure mono-harmonic sinusoids. Besides inherent noise, there is harmonic distortion on the order of 0.1%. Besides the distortions and noise, the other goal of filtering is to reduce the impedance of the load at the driving frequency which limits the burden on the amplifier. 
+
+In the first iteration of this filter, we choose to use a low pass topology allowing the flexibility to drive at a range of frequencies without modifying the hardware and simultaneously applying the near-DC biasing field with the same coil. With this setup there are a few challenges that immediately arise. First, any DC voltage which (intentionally or not) is outputted from the amplifier will manifest in DC current-- with the NI-DAQ's capacity to crash while outputting (and stay at the last transmitted value) there is a possibility to accidentally send excessive DC current and damage the coils. Second, by employing the drive coil to apply the bias field, there is a tremendous thermal burden on these coils which are quite difficult to cool-- for a simple magnetometry case, we bias from -30mT to +30mT and drive at 1mT-- with these parameters and the Tx Coil's 2mT/Amp, you need 15amps (~10A RMS) to bias whereas the drive is closer to .5A which would lead to much worse drift issues (plus potential damage).
+Once we settled on a filter which blocks DC current, we choose to have the response enable a range of drive frequencies. For each capacitor combination there are two resonant frequencies, and the regions between are low impedance enough to drive with low amplitudes. 
+The filter is designed to be fourth order as it seemed to be the qualitative optimization between cost, complexity, and harmonic attenuation. Spending excessive time optimizing for harmonic attenuation is probably futile if you use the relatively cheap PP-metallized film capacitors because they impart some degree of nonlinearity (discussed slightly more [here](https://github.com/OS-MPI/OS-MPI-Main/wiki/Passive-Component-Selection). For our small-bore imager we use Celem power capacitors. 
+
+
  
 
 
