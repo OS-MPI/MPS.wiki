@@ -57,6 +57,9 @@ The filter is designed to be fourth-order as it seemed to be the qualitative opt
 
 Below are the current filter schematics and filter responses with three different capacitor configurations.
 
+<img src="Figures_For_Wiki/Electrical/txfilter2.png">
+
+<img src="Figures_For_Wiki/Electrical/txfilterschematic2PA2.png">
 
 ## Tx Coil 
  
@@ -66,8 +69,13 @@ The inner diameter was chosen as small as possible to achieve the highest (and m
 
 To achieve a higher field with these given coil parameters, you can increase the turn density. For this, it’s possible to use thinner wire to have more turns per length, but it’s also possible to add more layers. We decided on the thinnest Litz wire we have (~20AWG equivalent). Thinner wire means more resistance and thus more heating, but we decided for the thinner wire as the alternative (more layers) decreases homogeneity, increases cost, and once the heat has accumulated having more layers makes it difficult for heat to dissipate as there is no direct contact with the air. Litz wire is probably the best choice for high frequencies to keep the impedance as low as possible.
 
-On the note of wire selections, we primarily use Litz wire for AC applications largely for the lower high-frequency impedance, but also because of availability. Though in the case that it isn't available at these drive frequencies and wire diameters Litz wire versus solid wire isn't a major difference -- in fact, a solid wire may be just as good to increased packing density of the conductor. Our coil is 325mOhms at 10kHz and 1.3mm diameter wire of equal length would be 100mOhms according to [this online calculator](http://www.chemandy.com/calculators/round-wire-ac-resistance-calculator.htm) though that does *not* include coil geometry effects such as proximity effect.
+On the note of wire selections, we primarily use Litz wire for AC applications largely for the lower high-frequency impedance, but also because of availability. Though in the case that it isn't available at these drive frequencies and wire diameters Litz wire versus solid wire isn't a major difference -- in fact, a solid wire may be just as good to increased packing density of the conductor. Our coil is 325mOhms at 10kHz and 1.3mm diameter wire of equal length would be 100mOhms according to [this online calculator](http://www.chemandy.com/calculators/round-wire-ac-resistance-calculator.htm) though that does *not* include coil geometry effects such as proximity effect. Using 16AWG magnet wire (1.3mm diameter), a nearly equivalent coil (130 turns) was measured to have 680mOhms-- so despite not being quite as good, the difference is not going to fundamentally alter the project's outcome. 
 
+For manufacturing the coil we printed a holder with a track for the wire. We designed two half tubes, also with tracks for winding, which fit over the first wound layer (a "clam-shell" construction). This helps to wind the second layer neatly. On both ends of the half tubes, we filed a bit material down to make sure that the litz wire can be wound from one layer to the next without breaking it (see below). In summary, the procedure to wind the drive coil is: printing all parts, winding the first layer on the main holder, adding the two half tubes and then winding the second layer. To make sure that everything stays in place and doesn’t break, we epoxied the coil.The wound coil is shown in the figures below.
+
+<img src="Figures_For_Wiki/Electrical/Tx_Coil.jpg">
+
+<img src="Figures_For_Wiki/Electrical/Tx_Zoom.jpg">
 
 
 #### Citations
