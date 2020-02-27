@@ -18,15 +18,22 @@ Where H is the external homogeneous magnetic field and M is the magnetization. T
      
      emf(volts)  = -N*dB/dt 
 
-In coil A (with particles) the induced voltage is -N*mu0*(dH/dt+dM/dt) whereas coil B is +N*mu0(dH/dT) with the sign change due to opposite handedness of the winding. The summation is therefore -N*mu0*(dM/dt) in an ideal world. Yet, in reality the signal is closer to  -N*mu0*(dM/dt+ K*dH/dt) with K being a constant less than 1 which describes the "feedthrough", in our case it was measured at -71dB. 
+In coil A (with particles) the induced voltage is -N*mu0*(dH/dt+dM/dt) whereas coil B is +N*mu0(dH/dT) with the sign change due to opposite handedness of the winding. The summation is, therefore -N*mu0*(dM/dt) in an ideal world. Yet, in reality, the signal is closer to  -N*mu0*(dM/dt+ K*dH/dt) with K being a constant less than 1 which describes the "feedthrough", in our case it was measured at -71dB. 
 
 In each design, the functional principle is the same, with the goal to be to minimize K.
 
 <img src="Figures_For_Wiki/Electrical/Gradiometer-A.png">
 
+Design A: The design currently employed in the MPS system.
+
+
 <img src="Figures_For_Wiki/Electrical/Gradiometer-B.png">
 
+Design B: A gradiometer design discussed in many papers, one notable example being [this paper by M. Graeser et al.](https://www.nature.com/articles/s41598-017-06992-5) [1].
+
 <img src="Figures_For_Wiki/Electrical/Gradiometer-C.png">
+
+Design C: A gradiometric drive coil arrangement presented in [this paper](https://aapm.onlinelibrary.wiley.com/doi/full/10.1002/mp.13650) [2]
 
 In these designs, there are pros and cons associated with each. Here are my personal thoughts on each of these selected designs and why we elected for the top one (design A)
 
@@ -43,7 +50,28 @@ In these designs, there are pros and cons associated with each. Here are my pers
      Cons: There may be destructive interference of the Tx coils lowering efficiency depending on the exact geometry.
 
 
-All in all, we went with design A because of its reliable and simple nature. Design B would be another great candidate for this project which we may use on future iterations given its high efficiency. 
+All in all, we went with design A because of its reliable and simple nature. Design B would be another great candidate for this project which we may use on future iterations given its high efficiency. Design C poses an exciting opportunity to electrically tune the coupling, which if implemented would be a novel innovation in its own right (to the extent of my knowledge).
 
+## Turn count
+
+As stated above, we are currently using a 900 turn Rx coil (450 per side of the gradiometer) with results in both a high resistance (27 Ohms) and high inductance (2.3mH) -- These high values are sub-optimal in a few ways (high noise, and bandwidth limiting) yet by having such a high turn-count we are able to take some burden off of the need for an exquisite and extremely low-noise amplifier. As shown above the signal (to a limit) is proportional to turn count, so with N times more turns you get N times more signal. The sacrifice comes in when this results in more resistance and inductance. First resistance. 
+
+The issue with the real resistive load is that it manifests both in more [thermal voltage noise](https://en.wikipedia.org/wiki/Johnson–Nyquist_noise), it increases the voltage stemming from current noise in the amplifier (a helpful discussion [here from Analog Device](https://www.analog.com/media/en/training-seminars/tutorials/MT-047.pdf)) as well as lowering the Q of a resonant circuit (which we don't use to enable flexibility on the MPS but many systems do, such as the small-bore imager). If we take the measured input-referred noise (noise measured at the output and then divided by the gain) from our INA217 preamp, ~5nV/sqrt(Hz) that would be the equivalent of approximately 1kOhm of thermal noise, a value far greater than what we use. But if we were to increase our turn count to match the resistive noise to the amplifier voltage noise, our inductance would be on the order of Henry's which raises the next issue. Bandwidth
+
+The Bandwith issue associated with high inductances stems from the inductors' inherent property of acting as a low pass filter. For magnetometry and relaxometry where the primary signal is in the lower harmonics, this is less of an issue, especially when driving at 10-25kHz. But for spectroscopy when the primary goal is to see the harmonic distortion created by the nonlinearity in the particles' magnetization, this limitation can be profound. Perhaps one solution would be to set the cutoff frequency of the system to the expected sampling rate of the DAQ console used. Below are two examples that illustrate this bandwidth limiting when the input inductance is raised from 0.3mH to 3mH. These amplifiers are *not* implemented in the system (though ones using these components may be included later on).
+
+
+<img src="Figures_For_Wiki/Electrical/LowL_BW_Preamp.png">
+
+
+<img src="Figures_For_Wiki/Electrical/HighL_BW_Preamp.png">
+A high inductance amplifier simulation shows the bandwidth is reduced when compared to the above amplifier which as 10x lower inductance but otherwise is identical.
+
+
+
+
+### Citations
+     [1] M. Graeser et al. Towards Picogram Detection of Superparamagnetic Iron-Oxide Particles Using a Gradiometric Receive Coil
+     [2] D. Pantke et al. Multifrequency magnetic particle imaging enabled by a combined passive and active drive field feed‐through compensation approach
 
 
