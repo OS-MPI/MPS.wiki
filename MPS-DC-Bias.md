@@ -1,24 +1,25 @@
 # Overview
 
-The DC bias coil is really the keystone component of the magnetometry mode. It enables us to characterize the particles' magnetization response up to much higher amplitudes (+/- ~25mT, but this value varies depending on heating limits and duration). The reason it enables this flexibility is that we utilize the context of the coil (high amplitude, low frequency, and high acceptable noise limits) to employ components that would be unacceptable to use for the drive coil. To mitigate heat build-up between layers, we include air-gaps every two layers. 
+The DC bias coil is really the keystone component of the magnetometry and relaxometry modes. It enables us to characterize the particles' magnetization response up to much higher amplitudes (+/- ~50mT, but this value varies depending on amplifier selection, heating limits, and duration). The reason it enables this flexibility is that we utilize the context of the coil (high amplitude, low frequency, and high acceptable noise limits) to employ components that would be unacceptable to use for the drive coil. To mitigate heat build-up between layers, we include air-gaps every two layers. 
 
 ## Design
 
-For the design, there are a few primary desisions which must be made, among these are the diameter of the wire, length of the coil, turn count, and location of the coil. 
+For the design, there are a few primary decisions that must be made, among these are the diameter of the wire, length of the coil, turn count, and location of the coil. 
 
 ### Wire diameter
 
-This point is discussed in every coil design so as to not belabor the discussion from the parent page on [the overall MPS system design](MPS-design), I'll leave it at this: thinner wire is more resistive, but higher turn density. In thermally limited cases, the resistance (and thus power density) is the driving factor. In this case, we are limited by the amplifier's limit at ~5A so turn density wins out and we go with a thinner wire. A more generalized disucssion is in the turn count section, though. 
+This point is discussed in every coil design so as to not belabor the discussion from the parent page on [the overall MPS system design](MPS-design), I'll leave it at this: thinner wire is more resistive, but higher turn density. In thermally limited cases, the resistance (and thus power density) is the driving factor. In the design as published, with a pair of TDA7293s in bridge mode, we are a bit under the suggested impedance (8 Ohms is minimum in the datasheet, this design is closer to 6 Ohms) so increasing turn density provides more benefit. A more generalized discussion is in the turn count section, though. 
 
 ### The length of the coil
 
 The length of the coil is somewhat pre-determined by the Rx coil geometry, which in turn is loosely determined by the sample (3mm bulb). The reason in that for a solenoid of finite length (i.e. it is real) there are going to be "edge effects", this is when the homogeneity of the field at the core of the solenoid breaks apart and starts wrapping around to the other pole and thus lowers the magnitude of flux density when compared to the center. A fascinating technical note discussing the topic written in 1960 by NASA is [linked here](https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19980227402.pdf). For the purposes of this design, the coil should extend about one radius' length beyond the edge of the Rx coil to minimize edge effects.
 
+
 ### Turn count, N
 
 Before getting into the design discussion it is worth noting that turn *count* is perhaps not the right variable to optimize rather it is the turn *density* that is the number of turns per axial distance along the solenoid. But as discussed before, the length has been already determined so they are one and the same.
-With that out of the way, the turn count is inseparably coupled to the wire diameter, and for all intents and purposes needs to be determined together. To do this we wrote a MATLAB script which given a current limit and length determines the "ideal" wire.
-What the script does is first calculates the length of wire needed to match the 3.3 Ohms which the amplifier specifies is the max-power load in the datasheet, and from there the script determines the number of turns for that length of wire, discretizes that into pairs of layers, calculates the field from a given layer, and then repeats the process for multiple wire thicknesses. In the script there is an option to space out every two layers with an air gap to enable airflow. By knowing the approximate cost of wire (based on ~15 USD per pound) we can also approximate the cost of the DC biasing coil. Below is a set of figures from this script. 
+With that out of the way, the turn count is inseparably coupled to the wire diameter, and for all intents and purposes needs to be determined together. To do this we [wrote a MATLAB script which given a current limit and length determines the "ideal" wire](https://github.com/OS-MPI/MPS/blob/master/General%20Documentation/MATLAB%20Design%20Scripts/BiasCoil_OptimizeWireDiameter.m).
+What the script does is first calculates the length of wire needed to match the 3.3 Ohms(or whatever resistance you want to match) which the amplifier specifies is the max-power load in the datasheet, and from there, the script determines the number of turns for that length of wire, discretizes that into pairs of layers, calculates the field from a given layer, and then repeats the process for multiple wire thicknesses. In the script, there is an option to space out every two layers with an air gap to enable airflow. By knowing the approximate cost of wire (based on ~15 USD per pound) we can also approximate the cost of the DC biasing coil. Below is a set of figures from this script. 
 
 
 <img src="Figures_For_Wiki/Electrical/Field_Eachlayer_3mmGap_1mmWire.png">
@@ -41,7 +42,7 @@ Finally, this figure shows the cost of the DC bias coil as the wire diameter, an
 
 ## Thermal considerations
 
-The purpose of these coils is to produce high amplitude field so inherently the will get hot if used at high duty cycles. To mitigate this we designed in air gaps thus increasing the surface area of the coil. To model this and attempt to verify this design theory I used a simplified cross section of the coil and assumed radial symmetry. Each layer is considered a solid bar of copper with uniform power density from the MATLAB script described above. The boundaries are depicted in the illustrations below: 
+The purpose of these coils is to produce a high amplitude field so inherently the will get hot if used at high duty cycles. To mitigate this we designed in air gaps thus increasing the surface area of the coil. To model this and attempt to verify this design theory I used a simplified cross-section of the coil and assumed radial symmetry. Each layer is considered a solid bar of copper with uniform power density from the MATLAB script described above. The boundaries are depicted in the illustrations below: 
 
 <img src="Figures_For_Wiki/Simulations/Thermal/8Layers_3mmSpace_Simplified_BoundaryCond.PNG">
 
@@ -51,5 +52,5 @@ The rationale for these boundaries being on the surface with free convection you
 
 <img src="Figures_For_Wiki/Simulations/Thermal/8Layers_0.1mmSpace_Simplified.PNG">
 
-From this it is clear the air gaps limit the steady-state temperature, but in both cases at steady state they would be extremely hot therefore this system can only be driven at low duty cycles if 5A are circulated at DC (so closer to 7A AC). There are profound limitations of this model, and some major assumptions that were made along the way, despite this it serves to illustrate our design's ability to passively dissipate heat. This design would be *far* more effective at heat dissipation if a fan was employed to blow air through the fin-shaped layers (the fan would cause a lot of electrical noise, so there would need to be a relay which turns it off during acquisition).
+From this, it is clear the air gaps limit the steady-state temperature, but in both cases, in steady-state operation, they would be extremely hot therefore this system can only be driven at low duty cycles if 5A are circulated at DC (so closer to 7A AC). There are profound limitations of this model, and some major assumptions that were made along the way, despite this it serves to illustrate our design's ability to passively dissipate heat. This design would be *far* more effective at heat dissipation if a fan was employed to blow air through the fin-shaped layers. We have done this such that the same logic which controls the stepper motor also controls the fan such that they are activated and deactivated together.
 
