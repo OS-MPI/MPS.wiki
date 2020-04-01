@@ -6,7 +6,7 @@ There are two primary hardware considerations: sampling rate and ADC resolution.
  
 <img src="Figures_For_Wiki/Simulations/Electrical/Relax_Digitized_AllThree.png">
 
-<img src="Figures_For_Wiki/Simulations/Electrical/Relax_Digitized_AllThree_Freq.PNG">
+<img src="Figures_For_Wiki/Simulations/Electrical/Relax_Digitized_AllThree_Freq.png">
 
 In the top figure, you can see that when the ADC resolution is reduced to 14 bit, there is a slight decrease in fidelity which becomes quite profound at 12 bit. In this demonstration even when the data are reduced to 12 bit resolution, it is still is usable for this purpose, BUT this is the best case scenario as I ensured that the full dynamic range of the bits are used. If for instance instead of using +/- 1V range (in this case would represent the full range), you use a slightly more diluted sample and your signal is only from +/- 100mV, you have essentially "wasted" the three most significant bits and the 16bit DAQ is now effectively 13bits. On the other hand, you can also "gain" bits of resolution by oversampling and then averaging. Take a string of binary numbers: [0 1 1 0 1 1 1 0 1 0], now we can say that the mean value is 0.6 in the time that these were acquired, but now instead of 10 data points we have 1, so our sampling rate has been decreased by a factor of 10, but our resolution has increased. This is often called "oversampling and averaging", see [this article](https://www.cypress.com/file/236481/download) for a more quantitative discussion.
 
