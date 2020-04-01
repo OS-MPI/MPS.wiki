@@ -4,7 +4,7 @@ As one of the most costly items in the system, there is clearly a strong incenti
 
 There are two primary hardware considerations: sampling rate and ADC resolution. The sampling rate defines how rapidly the computer can record a discrete signal point, and the ADC resolution determines how precise those individual points are. If you want to read more on these topics there are numerous resources online [such as this](https://www.allaboutcircuits.com/technical-articles/understanding-analog-to-digital-converters-deciphering-resolution-and-sampl/), but to keep this discussion directed at the MPS system, below are two figures showing what happens to some simulated relaxometry data when it is artificially down-sampled and its digital resolution is lowered.
  
-<img src="Figures_For_Wiki/Simulations/Electrical/Relax_Digitized_AllThree.PNG">
+<img src="Figures_For_Wiki/Simulations/Electrical/Relax_Digitized_AllThree.png">
 
 <img src="Figures_For_Wiki/Simulations/Electrical/Relax_Digitized_AllThree_Freq.PNG">
 
