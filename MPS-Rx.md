@@ -7,7 +7,8 @@ The detected particle signal is always superimposed by drive field feedthrough. 
 
 The parameters of this coil are chosen based on a few assumptions: The length of each coil (receive and cancellation part) should be bigger than its radius to maximize the homogeneity of the sensitive region. A certain distance between both coils is also needed to prevent signal in one coil from significantly inducing a signal in the opposite one. Both coils should also be located in the most homogeneous part of the drive field to detect the same field and enable more accurate Tx decoupling. We decided that both coils should be located in 95% of the drive field semi-arbitrarily.
 
-To get a high induced voltage through the particles, a high turn density is necessary based on the law of reciprocity. To reach that, we are using thin magnet wire (34 AWG, 0.16mm diameter) and determined the number of turns with noise matching to the preamplifier (more turns, higher resistance, higher noise -> match with preamp noise). For now, we are using 450 turns on each part of the gradiometer, though in theory more would be better as the preamplifier states an ideal input impedance of ~200 Ohms. In order to get the right number of turns, we rotated the Rx coil holder with a stepper motor and set the number of turns of the motor to 10 and used a for us reasonable speed. Due to that, we had to wind 45 times the 10 steps for each coil. After the first part, we rotated the coil holder 180 degrees to wind the cancellation coil in the opposite direction. After winding, we soldered the ends of the wire to a coaxial cable ("coax"). The coax enables some protection from external interfering fields, but to bolster this protection we use a third braided copper shell around the coil (not connected to either line) which then is connected to the copper tube as well as our [star ground](Grounding). The ends and the soldered parts are also epoxied to the holder acting as a strain relief. 
+To get a high induced voltage through the particles, a high turn density is necessary based on the law of reciprocity. To reach that, we are using thin magnet wire (34 AWG, 0.16mm diameter) and determined the number of turns with noise matching to the preamplifier (more turns, higher resistance, higher noise -> match with preamp noise). For now, we are using 450 turns on each part of the gradiometer, though in theory more would be better as the preamplifier states an ideal input impedance of ~200 Ohms. 
+
 
 ## Gradiometer Design and Discussion
 
@@ -42,7 +43,7 @@ In these designs, there are pros and cons associated with each. Here are my pers
 
 *A:*
      Pros: Simple to implement, easy to adjust mechanically, robust design
-     Cons: Low efficiency because the sensitive regions (coils A/B) are near the edges of the drive/ bias field they need to be longer to create the required fields within the Rx coils (i.e. the drive/bias field is strongest in the center of the coil, yet there is no recieve coil there so that energy is wasted.
+     Cons: Low efficiency because the sensitive regions (coils A/B) are near the edges of the drive/ bias field they need to be longer to create the required fields within the Rx coils (i.e. the drive/bias field is strongest in the center of the coil, yet there is no receive coil there so that energy is wasted.
 
 *B:*
      Pros: More efficient because the strongest field (bias/drive) is at the center where the Rx coil with particles are.
@@ -53,13 +54,13 @@ In these designs, there are pros and cons associated with each. Here are my pers
      Cons: There may be destructive interference of the Tx coils lowering efficiency depending on the exact geometry.
 
 
-All in all, we went with design A because of its reliable and simple nature. Design B would be another great candidate for this project which we may use on future iterations given its high efficiency. Design C poses an exciting opportunity to electrically tune the coupling, which if implemented would be a novel innovation in its own right (to the extent of my knowledge).
+All in all, we went with design A because of its reliable and simple nature. Design B would be another great candidate for this project which we may use on future iterations given its high efficiency. Design C poses an exciting opportunity to electrically tune the coupling, which if implemented would be a novel innovation in its own right (to the extent of my knowledge). 
 
 ## Turn count
 
 As stated above, we are currently using a 900 turn Rx coil (450 per side of the gradiometer) with results in both a high resistance (27 Ohms) and high inductance (2.3mH) -- These high values are sub-optimal in a few ways (high noise, and bandwidth limiting) yet by having such a high turn-count we are able to take some burden off of the need for an exquisite and extremely low-noise amplifier. As shown above the signal (to a limit) is proportional to turn count, so with N times more turns you get N times more signal. The sacrifice comes in when this results in more resistance and inductance. First resistance. 
 
-The issue with the real resistive load is that it manifests both in more [thermal voltage noise](https://en.wikipedia.org/wiki/Johnson–Nyquist_noise), it increases the voltage stemming from current noise in the amplifier (a helpful discussion [here from Analog Device](https://www.analog.com/media/en/training-seminars/tutorials/MT-047.pdf)) as well as lowering the Q of a resonant circuit (which we don't use to enable flexibility on the MPS but many systems do, such as the small-bore imager). If we take the measured input-referred noise (noise measured at the output and then divided by the gain) from our INA217 preamp, ~5nV/sqrt(Hz) that would be the equivalent of approximately 1kOhm of thermal noise, a value far greater than what we use. But if we were to increase our turn count to match the resistive noise to the amplifier voltage noise, our inductance would be on the order of Henry's which raises the next issue. Bandwidth
+The issue with the real resistive load is that it manifests both in more [thermal voltage noise](https://en.wikipedia.org/wiki/Johnson–Nyquist_noise), it increases the voltage stemming from current noise in the amplifier (a helpful discussion [here from Analog Device](https://www.analog.com/media/en/training-seminars/tutorials/MT-047.pdf)) as well as lowering the Q of a resonant circuit (which we don't use to enable flexibility on the MPS but many systems do, such as the small-bore imager). If we take the measured input-referred noise (noise measured at the output and then divided by the gain) from our INA217 preamp, ~5nV/sqrt(Hz) that would be the equivalent of approximately 1kOhm of thermal noise, a value far greater than what we use. But if we were to increase our turn count to match the resistive noise to the amplifier voltage noise, our inductance would be on the order of 1 Henry which raises the next issue, bandwidth
 
 The Bandwith issue associated with high inductances stems from the inductors' inherent property of acting as a low pass filter. For magnetometry and relaxometry where the primary signal is in the lower harmonics, this is less of an issue, especially when driving at 10-25kHz. But for spectroscopy when the primary goal is to see the harmonic distortion created by the nonlinearity in the particles' magnetization, this limitation can be profound. Perhaps one solution would be to set the cutoff frequency of the system to the expected sampling rate of the DAQ console used. Below are two examples that illustrate this bandwidth limiting when the input inductance is raised from 0.3mH to 3mH. These amplifiers are *not* implemented in the system (though ones using these components may be included later on).
 
@@ -70,8 +71,9 @@ The Bandwith issue associated with high inductances stems from the inductors' in
 <img src="Figures_For_Wiki/Electrical/HighL_BW_Preamp.png">
 A high inductance amplifier simulation shows the bandwidth is reduced when compared to the above amplifier which as 10x lower inductance but otherwise is identical.
 
+## Construction 
 
-
+In order to manufacture the coil with the right number of turns, we rotated the Rx coil holder with a stepper motor. After the first part, we rotated the coil holder 180 degrees to wind the cancellation coil in the opposite direction. After winding, we soldered the ends of the wire to a coaxial cable ("coax"). The coax enables some protection from external interfering fields, but to bolster this protection we use a third braided copper shell around the coil (not connected to either line) which then is connected to the copper tube as well as our [star ground](Grounding). The 34AWG wire is quite fragile and sensitive to tugs, so it is a good idea to have a strain relief. Further physical movement during acquisition will result in electrical voltage being induced, to solve both of these problems we potted the junction of the magnet wire and the coax cable in epoxy (liberally). 
 
 ### Citations
      [1] M. Graeser et al. Towards Picogram Detection of Superparamagnetic Iron-Oxide Particles Using a Gradiometric Receive Coil
