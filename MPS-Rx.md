@@ -1,5 +1,8 @@
 # Receive Coil Overall Design
 
+<img src="Figures_For_Wiki/Electrical/Rx_Mechanica_Drawing.png">
+
+
 The detected particle signal is always superimposed by drive field feedthrough. Therefore, to minimize the dynamic range requirement on the pre-amp, it’s good to use a gradiometric receive coil to cancel out the unwanted signal. While there have been a few proposed designs (all which have pros and cons and discussed further below) we have elected to use a two-part gradiometer of 450 turns per side (900 total). The gradiometer has a resistance of 27.0 Ohms (@10kHz) and an inductance of 2.30mH. 
 
 The parameters of this coil are chosen based on a few assumptions: The length of each coil (receive and cancellation part) should be bigger than its radius to maximize the homogeneity of the sensitive region. A certain distance between both coils is also needed to prevent signal in one coil from significantly inducing a signal in the opposite one. Both coils should also be located in the most homogeneous part of the drive field to detect the same field and enable more accurate Tx decoupling. We decided that both coils should be located in 95% of the drive field semi-arbitrarily.
