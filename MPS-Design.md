@@ -19,10 +19,12 @@ The design of the MPS system was largely built around pragmatism and cost-effici
 There are three main coils in the signal chain of this system each with an associated amplifier.
 
 ### [Transmit Coils](MPS-Tx)
+
 * **140 Turns (70 each layer)**
 * **95mm long**
 * **20AWG equivalent Litz Wire**
 * **61.6uH (measured in situ), 0.325 Ohms @10kHz**
+
 The Tx coils are designed for high fidelity, high frequency, homogeneous field production. Each one of these factors played a role in the design. 
 * The high fidelity came into play with the amplifier selection, as the fidelity (often quoted as "THD+N" meaning "total harmonic distortion + noise". We selected the [Apex PA12A](https://www.apexanalog.com/products/pa12.html) for its high power capacity (10A which would be ~20mT with our drive coil) as well as the low THD+N. This power op-amp is quoted with ~0.3% THD at relevant frequencies and power levels, which when combined with our Tx filter is sufficient to limit the feedthrough to insignificant levels. This power op-amp is fairly cheap at $114 from Digikey at the time of writing. 
 * The high frequency of the Tx coil is important for the wire selection, which we used Litz wire to keep the AC impedance as low as possible. 
@@ -39,13 +41,16 @@ The two figures below show A) field maps down the center axis of the drive solen
 
 
 2. [Receive Coils](MPS-Rx)
+
 * **900 Turns (450 each half)**
 * **12.5mm long segments**
 * **34AWG Magnet Wire**
 * **2.3mH, 27.0 Ohms @10kHz**
+
 Optimizing the Rx coils is a challenge still being investigated. Some designs support using litz wire for low impedance Rx, yet inherently this is going to result in a minimal number of turns because Litz isn't spatially efficient (1,2 are two examples). On the other hand, you can use thin (~0.1mm) wire and get *many* turns and because emf is proportional to turn count you increase your signal. With the high turn approach, you simultaneously increase resistance linearly (ignoring proximity effect). This signal gain but resistance increase come into play when looking at the resultant SNR because [thermal coil noise](https://en.wikipedia.org/wiki/Johnson–Nyquist_noise) is proportional to the square root of resistance it appears advantageous to use more turns of thin wire. The SPaQ uses this approach(3). The downfall of adding many turns is that the inductance eventually bandwidth limits the amplifier reducing the system's efficacy when looking at higher-order harmonics. An approach that may be successful is by calculating the length of wire which would cause the noise from the coils to be equal to the noise from the pre-amp (for the INA217 it is ~4nV/sqrt(Hz)) and winding the coil with that length of wire. That would result in prohibitively large inductances, so it becomes a balancing act largely driven by how you plan to use the system. For certain applications, high-frequency performance is less important such as in magnetometry and relaxometry to a lesser degree, so bandwidth is less crucial. Though for spectroscopy the high bandwidth is essential. 
 
 3. [DC Biasing Coils](MPS-DC-Bias)
+
 * **600 Turns**
 * **96mm long**
 * **20AWG Magnet Wire**
