@@ -1,5 +1,9 @@
 # Overview
 
+* *Turns:* 600 (100 per layer)
+* *Wire Size:* 20AWG (~0.81mm diameter)
+* *Length:* 96mm 
+
 The DC bias coil is really the keystone component of the magnetometry and relaxometry modes. It enables us to characterize the particles' magnetization response up to much higher amplitudes (+/- ~50mT, but this value varies depending on amplifier selection, heating limits, and duration). The reason it enables this flexibility is that we utilize the context of the coil (high amplitude, low frequency, and high acceptable noise limits) to employ components that would be unacceptable to use for the drive coil. To mitigate heat build-up between layers, we include air-gaps every two layers. 
 
 ## Design
@@ -52,5 +56,5 @@ The rationale for these boundaries being on the surface with free convection you
 
 <img src="Figures_For_Wiki/Simulations/Thermal/8Layers_0.1mmSpace_Simplified.PNG">
 
-From this, it is clear the air gaps limit the steady-state temperature, but in both cases, in steady-state operation, they would be extremely hot therefore this system can only be driven at low duty cycles if 5A are circulated at DC (so closer to 7A AC). There are profound limitations of this model, and some major assumptions that were made along the way, despite this it serves to illustrate our design's ability to passively dissipate heat. This design would be *far* more effective at heat dissipation if a fan was employed to blow air through the fin-shaped layers. We have done this such that the same logic which controls the stepper motor also controls the fan such that they are activated and deactivated together.
+From this, it is clear the air gaps limit the steady-state temperature, but in both cases, in steady-state operation, they would be extremely hot therefore this system can only be driven at low duty cycles if 5A are circulated at DC (so closer to 7A amplitude AC). There are profound limitations of this model, and some major assumptions that were made along the way, despite this it serves to illustrate our design's ability to passively dissipate heat. This design would be *far* more effective at heat dissipation if a fan was employed to blow air through the fin-shaped layers. We have done this such that the same logic which controls the stepper motor also controls the fan such that they are activated and deactivated together.
 
