@@ -1,5 +1,10 @@
 # MPS Transmit
 
+* **140 Turns (70 each layer)**
+* **95mm long**
+* **20AWG equivalent Litz Wire**
+* **61.6uH (measured in situ), 0.325 Ohms @10kHz**
+
 ## Overview
 The purpose of the transmit system, as the name implies, is to transmit the excitation waveform which in turn magnetizes the particles in such a way that generates the signal of interest. Typically, this is a sinusoidal wave ranging from 1kHz upwards of 70kHz (although 15-35kHz is a more standard range.) Exceptions include [Pulsed-excitation MPI](https://ieeexplore.ieee.org/abstract/document/8638846) (1) but for the purposes of this project, we have limited the scope to sinusoidal excitation. To accomplish this three steps must occur, waveform generation and amplification, filtering, and finally the actual transmission.
 
