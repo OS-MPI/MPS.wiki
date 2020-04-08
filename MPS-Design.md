@@ -19,6 +19,10 @@ The design of the MPS system was largely built around pragmatism and cost-effici
 There are three main coils in the signal chain of this system each with an associated amplifier.
 
 ### [Transmit Coils](MPS-Tx)
+* **140 Turns (70 each layer)**
+* **95mm long**
+* **20AWG equivalent Litz Wire**
+* **61.6uH (measured in situ), 0.325 Ohms @10kHz**
 The Tx coils are designed for high fidelity, high frequency, homogeneous field production. Each one of these factors played a role in the design. 
 * The high fidelity came into play with the amplifier selection, as the fidelity (often quoted as "THD+N" meaning "total harmonic distortion + noise". We selected the [Apex PA12A](https://www.apexanalog.com/products/pa12.html) for its high power capacity (10A which would be ~20mT with our drive coil) as well as the low THD+N. This power op-amp is quoted with ~0.3% THD at relevant frequencies and power levels, which when combined with our Tx filter is sufficient to limit the feedthrough to insignificant levels. This power op-amp is fairly cheap at $114 from Digikey at the time of writing. 
 * The high frequency of the Tx coil is important for the wire selection, which we used Litz wire to keep the AC impedance as low as possible. 
@@ -35,11 +39,18 @@ The two figures below show A) field maps down the center axis of the drive solen
 
 
 2. [Receive Coils](MPS-Rx)
+* **900 Turns (450 each half)**
+* **12.5mm long segments**
+* **34AWG Magnet Wire**
+* **2.3mH, 27.0 Ohms @10kHz**
 Optimizing the Rx coils is a challenge still being investigated. Some designs support using litz wire for low impedance Rx, yet inherently this is going to result in a minimal number of turns because Litz isn't spatially efficient (1,2 are two examples). On the other hand, you can use thin (~0.1mm) wire and get *many* turns and because emf is proportional to turn count you increase your signal. With the high turn approach, you simultaneously increase resistance linearly (ignoring proximity effect). This signal gain but resistance increase come into play when looking at the resultant SNR because [thermal coil noise](https://en.wikipedia.org/wiki/Johnson–Nyquist_noise) is proportional to the square root of resistance it appears advantageous to use more turns of thin wire. The SPaQ uses this approach(3). The downfall of adding many turns is that the inductance eventually bandwidth limits the amplifier reducing the system's efficacy when looking at higher-order harmonics. An approach that may be successful is by calculating the length of wire which would cause the noise from the coils to be equal to the noise from the pre-amp (for the INA217 it is ~4nV/sqrt(Hz)) and winding the coil with that length of wire. That would result in prohibitively large inductances, so it becomes a balancing act largely driven by how you plan to use the system. For certain applications, high-frequency performance is less important such as in magnetometry and relaxometry to a lesser degree, so bandwidth is less crucial. Though for spectroscopy the high bandwidth is essential. 
 
 3. [DC Biasing Coils](MPS-DC-Bias)
+* **600 Turns**
+* **96mm long**
+* **20AWG Magnet Wire**
 
-These coils are very important in keeping the cost and simplicity of the system down and are essential for magnetometry and relaxometry mode. The thought behind these coils is that a 20Hz (or so) field has *much* different requirements than a high fidelity 25kHz signal, so why combine them? By using 20AWG magnet wire with enough turns to match it to an [inexpensive audio amplifier, the TDA7293](https://www.st.com/resource/en/datasheet/tda7293.pdf), which in our case was ~300 turns, you can get this "DC biasing" (perhaps "Near-DC" is a more fitting name?) field for about $20 of wire and $10 for an amplifier pair. Plus by doing this, you take less stress off of the PA12A which results in better noise performance. To prevent any noise from this coil from interfering with the Tx/Rx system, we employ a thick-walled copper tube between the biasing coils and the Tx/Rx coils. The tube acts as a shield for high-frequency components via eddy current cancellation but doesn't substantially diminish the efficacy of the low-frequency components (though there is a phase-lag from current to field within the tube, still). 
+These coils are very important in keeping the cost and simplicity of the system down and are essential for magnetometry and relaxometry mode. The thought behind these coils is that a 20Hz (or so) field has *much* different requirements than a high fidelity 25kHz signal, so why combine them? By using 20AWG magnet wire with enough turns to match it to an [inexpensive audio amplifier, the TDA7293](https://www.st.com/resource/en/datasheet/tda7293.pdf), which in our case was ~600 turns, you can get this "DC biasing" (perhaps "Near-DC" is a more fitting name?) field for about $20 of wire and $10 for an amplifier pair. Plus by doing this, you take less stress off of the PA12A which results in better noise performance. To attenuate any noise from this coil from interfering with the Tx/Rx system, we employ a thick-walled copper tube between the biasing coils and the Tx/Rx coils. The tube acts as a shield for high-frequency components via eddy current cancellation but doesn't substantially diminish the efficacy of the low-frequency components (though there is a phase-lag from current to field within the tube, still). 
 To mitigate the heating issue, we separate every two layers of this coil with spacers, the innermost layer is cooled by the copper tube which acts as a heat sink and the other layers act as "fins" that let passive (or forced) airflow to cool them off. See the rendering below. Otherwise, with that many layers, heat may build up over time between layers. The amplifier is thermally connected to the metal enclosure which acts as a large heat sink.
 
 <img src="Figures_For_Wiki/Electrical/DC_Bias_Coil_Explicit.png">
