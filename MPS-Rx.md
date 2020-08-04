@@ -7,7 +7,7 @@ The detected particle signal is always superimposed by drive field feedthrough. 
 
 The parameters of this coil are chosen based on a few assumptions: The length of each coil (receive and cancellation part) should be bigger than its radius to maximize the homogeneity of the sensitive region. A certain distance between both coils is also needed to prevent signal in one coil from significantly inducing a signal in the opposite one. Both coils should also be located in the most homogeneous part of the drive field to detect the same field and enable more accurate Tx decoupling. We decided that both coils should be located in 95% of the drive field semi-arbitrarily.
 
-To get a high induced voltage through the particles, a high turn density is necessary based on the law of reciprocity. To reach that, we are using thin magnet wire (34 AWG, 0.16mm diameter) and determined the number of turns with noise matching to the preamplifier (more turns, higher resistance, higher noise -> match with preamp noise). For now, we are using 450 turns on each part of the gradiometer, though in theory more would be better as the preamplifier states an ideal input impedance of ~200 Ohms. 
+To get a high induced voltage through the particles, a high turn density is necessary based on the law of reciprocity. To reach that, we are using thin magnet wire (34 AWG, 0.16mm diameter) and determined the number of turns with noise matching to the preamplifier (more turns, higher resistance, higher noise -> match with preamp noise). For now, we are using 450 turns on each part of the gradiometer, though in theory more would be better as the preamplifier states an ideal input impedance of ~200 Ohms. Although, the inductance would be prohibitively large at that point. 
 
 
 ## Gradiometer Design and Discussion
@@ -54,7 +54,7 @@ In these designs, there are pros and cons associated with each. Here are my pers
      Cons: There may be destructive interference of the Tx coils lowering efficiency depending on the exact geometry.
 
 
-All in all, we went with design A because of its reliable and simple nature. Design B would be another great candidate for this project which we may use on future iterations given its high efficiency. Design C poses an exciting opportunity to electrically tune the coupling, which if implemented would be a novel innovation in its own right (to the extent of my knowledge). 
+All in all, we went with design A because of its reliable and simple nature. Design B would be another great candidate for this project which we may use on future iterations given its high efficiency. Design C poses an exciting opportunity to electrically tune the coupling, which if implemented would be a novel innovation in its own right (to the extent of my knowledge). It would rely on having extremely stable amplifiers, as any discrepancy between the two sections' amplifiers would directly translate into unwanted signal.  
 
 ## Turn count
 
@@ -62,14 +62,14 @@ As stated above, we are currently using a 900 turn Rx coil (450 per side of the 
 
 The issue with the real resistive load is that it manifests both in more [thermal voltage noise](https://en.wikipedia.org/wiki/Johnson–Nyquist_noise), it increases the voltage stemming from current noise in the amplifier (a helpful discussion [here from Analog Device](https://www.analog.com/media/en/training-seminars/tutorials/MT-047.pdf)) as well as lowering the Q of a resonant circuit (which we don't use to enable flexibility on the MPS but many systems do, such as the small-bore imager). If we take the measured input-referred noise (noise measured at the output and then divided by the gain) from our INA217 preamp, ~5nV/sqrt(Hz) that would be the equivalent of approximately 1kOhm of thermal noise, a value far greater than what we use. But if we were to increase our turn count to match the resistive noise to the amplifier voltage noise, our inductance would be on the order of 1 Henry which raises the next issue, bandwidth
 
-The Bandwith issue associated with high inductances stems from the inductors' inherent property of acting as a low pass filter. For magnetometry and relaxometry where the primary signal is in the lower harmonics, this is less of an issue, especially when driving at 10-25kHz. But for spectroscopy when the primary goal is to see the harmonic distortion created by the nonlinearity in the particles' magnetization, this limitation can be profound. Perhaps one solution would be to set the cutoff frequency of the system to the expected sampling rate of the DAQ console used. Below are two examples that illustrate this bandwidth limiting when the input inductance is raised from 0.3mH to 3mH. These amplifiers are *not* implemented in the system (though ones using these components may be included later on).
+The Bandwith issue associated with high inductances stems from the inductors' inherent property of increasing impedance with frequency, and thus acting as a low-pass filter with the input impedance of the amplifier. For magnetometry and relaxometry where the primary signal is in the lower harmonics, this is less of an issue, especially when driving at 10-25kHz. But for spectroscopy when the primary goal is to see the harmonic distortion created by the nonlinearity in the particles' magnetization, this limitation can be profound. Perhaps one solution would be to set the cutoff frequency of the system to the expected sampling rate of the DAQ console used. Below are two examples that illustrate this bandwidth limiting when the input inductance is raised from 0.3mH to 3mH. These amplifiers are *not* implemented in the system (though ones using these components may be included later on.)
 
 
 <img src="Figures_For_Wiki/Electrical/LowL_BW_Preamp.png">
 
 
 <img src="Figures_For_Wiki/Electrical/HighL_BW_Preamp.png">
-A high inductance amplifier simulation shows the bandwidth is reduced when compared to the above amplifier which as 10x lower inductance but otherwise is identical.
+A high inductance amplifier simulation shows the bandwidth is reduced when compared to the above amplifier which as 10x lower inductance but otherwise is identical. The gain of this system is -R5/R4 at DC, but with increasing frequency the impedance of the inductor becomes significant and it becomes -R5/(R4+ZL) where ZL is the impedance of the coil. The -3dB point (where the gain is half of its starting value) occurs when ZL = R4. 
 
 ## Construction 
 

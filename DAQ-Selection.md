@@ -1,6 +1,6 @@
 # Data Acquisition (DAQ) Board Selection
 
-As one of the most costly items in the system, there is clearly a strong incentive to know what the minimum operational requirements are. This page may be a starting point for the decision of which data acquisition board to utilize, but the application will drive the final choice. 
+As one of the most costly items in the system, there is clearly a strong motivation to know what the operational requirements are. This page may be a starting point for the decision of which data acquisition board to utilize, but the application will drive the final choice. 
 
 There are two primary hardware considerations: sampling rate and ADC resolution. The sampling rate defines how rapidly the computer can record a discrete signal point, and the ADC resolution determines how precise those individual points are. If you want to read more on these topics there are numerous resources online [such as this](https://www.allaboutcircuits.com/technical-articles/understanding-analog-to-digital-converters-deciphering-resolution-and-sampl/), but to keep this discussion directed at the MPS system, below are two figures showing what happens to some simulated relaxometry data when it is artificially down-sampled and its digital resolution is lowered.
  
@@ -18,5 +18,5 @@ In the second figure we look at the impact of sampling rate. Like ADC resolution
 
 * The other DAQ which has been excellent is the NI-USB-6363 which has 2MS/s and 16 bit ADC resolution. This should have all the capacity necessary for research projects that the MPS is designed for. Though this device costs ~$2500. The benefit of both of these devices is that they interface with MATLAB and LabVIEW very well.
 
-* There are also options outside of National Instruments. For instance, [the Red Pitaya](https://www.redpitaya.com/) is an open-source device that has recievec sigificant positive press due to its high sampling rate (125MS/s) at 14 bits of resolution, and low cost (~$300-800) depending on if you are in academia and which version you get. It also works with MATLAB and LabVIEW, though I have never tried operating the MPS system with this (yet). 
+* There are also options outside of National Instruments. For instance, [the Red Pitaya](https://www.redpitaya.com/) is an open-source device that has gotten  positive reviews. It has a high sampling rate (125MS/s) at 14 bits of resolution, and low cost (~$300-800) depending on if you are in academia and which version you get. It also works with MATLAB and LabVIEW, though I have never tried operating the MPS system with this. 
 
