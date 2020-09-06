@@ -5,7 +5,7 @@
 This wiki describes many components of the spectrometer we developed and the particular design process that led to these designs. The hope is that this Wiki can be a resource for those seeking to build a similar system and by discussing the design process, enable other users to make modifications to better suit different applications. Further, as one of the goals for the OS-MPI initiative is to be maximally accessible to newcomers in the field of MPI, this Wiki is written to be informative to that audience as well as more experienced members of the community. For any reader, we encourage feedback if you find points of confusion, mistakes, or missing information, as we are continually learning as the project grows. 
 
 ## Motivation & goal for the spectrometer
-There are *many* MPS systems discussed in publications, and others available for purchase, each with their own strengths and drawback, yet compiling information from literature into a functioning design can be difficult (especially if the lab's focus isn't hardware). The goal of this project is to create a design for a simple, cheap, and conveniently packaged MPS system that can be constructed and implemented in any MPI or SPION lab.
+There are *many* MPS systems discussed in publications ([see here for a selection](https://github.com/OS-MPI/MPS/wiki/Related-Systems)), and others available for purchase, each with their own strengths and drawback, yet compiling information from literature into a functioning design can be difficult (especially if the lab's focus isn't hardware). The goal of this project is to create a design for a simple, cheap, and conveniently packaged MPS system that can be constructed and implemented in any MPI or SPION lab.
 
 ## System Layout
 
