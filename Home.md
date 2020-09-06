@@ -1,4 +1,4 @@
-<img src="Figures_For_Wiki/MPS_System_Photo_1.jpg">
+<img src="Figures_For_Wiki/MPS_System_Photo_2.jpg">
 
 #  **Overview**
 
