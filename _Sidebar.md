@@ -10,3 +10,4 @@
      * [Spectroscopy](https://github.com/OS-MPI/MPS/wiki/MPS-Spectroscopy)
      * [Magnetometry](https://github.com/OS-MPI/MPS/wiki/MPS-Magnetometry)
      * [Relaxometry](https://github.com/OS-MPI/MPS/wiki/MPS-Relaxometry)
+* [Other devices and references](https://github.com/OS-MPI/MPS/wiki/Related-Systems)
