@@ -1,28 +1,13 @@
-[**OS-MPI Home**](https://github.com/OS-MPI/OS-MPI-Main/wiki)
-* [Navigation help](https://github.com/OS-MPI/OS-MPI-Main/wiki/Navigation)
-
-
-[**Small-bore Imager**](https://github.com/OS-MPI/Small-Bore-Imager/wiki)
-
-* [Shift Coils](https://github.com/OS-MPI/Small-Bore-Imager/wiki/MPI_Shift_Coils)
-* [Transmit/Receive Coils](https://github.com/OS-MPI/Small-Bore-Imager/wiki/MPI_Tx_Rx_Coils)
-* [Mechanical Design](https://github.com/OS-MPI/Small-Bore-Imager/wiki/Small_Bore_Imager_Mechanical)
-    * [Rotary Union](https://github.com/OS-MPI/Small-Bore-Imager/wiki/MPI_Rotary_Union)
-    * [Part Numbering](https://github.com/OS-MPI/Small-Bore-Imager/wiki/Part-Numbering)
-* [MPI Recon Software](https://github.com/OS-MPI/Small-Bore-Imager/wiki/MPI-Recon-Software)
-* [Sample Images](https://github.com/OS-MPI/Small-Bore-Imager/wiki/Sample-Images)
+## [**OS-MPI Home**](https://os-mpi.github.io/)
 
 
 [**Magnetic Particle Spectroscopy**](https://github.com/OS-MPI/MPS/wiki)
 * [System Design](https://github.com/OS-MPI/MPS/wiki/MPS-Design)
+     * [Rx Coil Design](https://github.com/OS-MPI/MPS/wiki/MPS-Rx)
+     * [Drive Coil Design](https://github.com/OS-MPI/MPS/wiki/MPS-Tx)
+     * [Bias Coil Design](https://github.com/OS-MPI/MPS/wiki/MPS-DC-Bias)
 * [Modes of Operation](https://github.com/OS-MPI/MPS/wiki/Modes-of-operation)
-     * [MPS Spectroscopy](https://github.com/OS-MPI/MPS/wiki/MPS-Spectroscopy)
-     * [MPS Magnetometry](https://github.com/OS-MPI/MPS/wiki/MPS-Magnetometry)
-     * [MPS Relaxometry](https://github.com/OS-MPI/MPS/wiki/MPS-Relaxometry)
-
-
-[**Magnet Winding Jig**](https://github.com/OS-MPI/Winding-Jig/wiki)
-
-[Contributors and Contact](https://github.com/OS-MPI/OS-MPI-Main/wiki/Contributors)
-
-[Funding](https://github.com/OS-MPI/OS-MPI-Main/wiki/Funding)
+     * [Spectroscopy](https://github.com/OS-MPI/MPS/wiki/MPS-Spectroscopy)
+     * [Magnetometry](https://github.com/OS-MPI/MPS/wiki/MPS-Magnetometry)
+     * [Relaxometry](https://github.com/OS-MPI/MPS/wiki/MPS-Relaxometry)
+* [Other devices and references](https://github.com/OS-MPI/MPS/wiki/Related-Systems)
