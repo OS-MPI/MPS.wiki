@@ -13,18 +13,21 @@ For the design, there are a few primary decisions that must be made, among these
 
 ### Wire diameter
 
-This point is discussed in every coil design so as to not belabor the discussion from the parent page on [the overall MPS system design](MPS-design), I'll leave it at this: thinner wire is more resistive, but higher turn density. In thermally limited cases, the resistance (and thus power density) is the driving factor. In the current design the resistance was chosen as the driving factor to match the amplifier we were using at the time (TDA7391, which expects ~3.5Ohms), although future version will likely be matched to 8Ohm amplifiers (e.g. TDA7293/4 in bridge mode, or RCF IPS 700 also bridged).
+This point is discussed in every coil design so as to not belabor the discussion from the parent page on [the overall MPS system design](MPS-design), I'll leave it at this: thinner wire is more resistive, but higher turn density. In thermally limited cases, the resistance (and thus power density) is the driving factor. The matching impedance should include any inductive impedance. 
 
 ### The length of the coil
 
 The length of the coil is somewhat pre-determined by the Rx coil geometry, which in turn is loosely determined by the sample (3mm bulb). The reason in that for a solenoid of finite length (i.e. it is real) there are going to be "edge effects", this is when the homogeneity of the field at the core of the solenoid breaks apart and starts wrapping around to the other pole and thus lowers the magnitude of flux density when compared to the center. An interesting technical note discussing the topic written in 1960 by NASA is [linked here](https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19980227402.pdf). For the purposes of this design, the coil should extend about one radius' length beyond the edge of the Rx coil to minimize edge effects.
 
 
+
 ### Turn count, N
 
 Before getting into the design discussion it is worth noting that turn *count* is perhaps not the right variable to optimize rather it is the turn *density* that is the number of turns per axial distance along the solenoid. But as discussed before, the length has been already determined so they are one and the same (assuming even distribution).
 With that out of the way, the turn count is inseparably coupled to the wire diameter, and for all intents and purposes needs to be determined together. To do this we [wrote a MATLAB script which given a current limit and length determines the "ideal" wire](https://github.com/OS-MPI/MPS/blob/master/General%20Documentation/MATLAB%20Design%20Scripts/BiasCoil_OptimizeWireDiameter.m).
-What the script does is first calculates the length of wire needed to match the 3.3 Ohms(or whatever resistance you want to match, 8 Ohms in future versions) which the amplifier specifies is the max-power load in the datasheet, and from there, the script determines the number of turns for that length of wire, discretizes that into pairs of layers, calculates the field from a given layer, and then repeats the process for multiple wire thicknesses. In the script, there is an option to space out every two layers with an air gap to enable airflow. By knowing the approximate cost of wire (based on ~15 USD per pound) we can also approximate the cost of the DC biasing coil. Below is a set of figures from this script. 
+What the script does is first calculates the length of wire needed to match the 8 Ohms(or whatever resistance you want to match) which the amplifier specifies is the max-power load in the datasheet, and from there, the script determines the number of turns for that length of wire, discretizes that into pairs of layers, calculates the field from a given layer, and then repeats the process for multiple wire thicknesses. In the script, there is an option to space out every two layers with an air gap to enable airflow. The gap every two layers is probably overly generous, and much higher efficiency can be achieved with making every layer directly on the previous if you are okay with occasionally allowing it to cool off during high-current operations.
+
+ By knowing the approximate cost of wire (based on ~15 USD per pound) we can also approximate the cost of the DC biasing coil. Below is a set of figures from this script. 
 
 
 <img src="Figures_For_Wiki/Electrical/Field_Eachlayer_3mmGap_1mmWire.png">
