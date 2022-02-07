@@ -1,3 +1,12 @@
+# Big picture
+
+When designing a new MPI system, the first things to consider are what data do you want, and what is the budget. These questions will allow you to weight the importance of the different coil assemblies. 
+
+* If for instance you only want to measure the harmonic response and relaxation behavior of SPIONs, then the bias coils aren't nearly as important and increasing the diameter the shielding bore will *profoundly* increase the efficiency of the drive coils at the cost of lower bias coil efficiency.
+
+* If you want to study new SPIONs which may not saturate until 50mT or higher, then having high-quality bias coil is critical (because the drive coil simply won't achieve that without major changes to the filter/amplifier). I would also make the bore smaller because if "magnetometry"/"ac-susceptometry" is the main operational mode, then only a few mT of drive is needed and the higher efficiency is better in the bias coil. 
+ 
+
 # Mechanical Design 
 
 The mechanical design of the MPS system is rather flexible though there are some notes which may not be immediately obvious. This page will focus on the finer points. First, the symmetry of the coils in the bore plays a role in ensuring the fields generated due to the inevitable eddy currents are symmetric. The spatial distribution of the eddy currents is frequency-dependent, thus if you locate your gradiometer Rx coil to cancel out the drive frequency feed-through, in an asymmetric system you will *not* be positioned to ideally cancel out higher harmonics due to their different spatial maps. Below is a figure of a simple coil in an asymmetric copper tube at 1MHz showing an obvious asymmetry in the field with the |B| being ~5% different at each end of the solenoid (the simulation files are included in the project repository). 
