@@ -21,7 +21,7 @@ Waveform generation is done with an analog output (AO) channel on the NI-DAQ (DA
      queueOutputData(s,[[DriveData 0 0 0 0]',[BiasData 0 0 0 0]']) %Queuing the data to be sent with trailing zeros ...
      ...(we noticed that the NI-DAQ will stay at whatever the last value in the vector is, so if ends on a "1" when ...
      ...the function ends it will fix the output at 1V and thus the amplifier will output 1V*~20dB or whatever the...
-     ...gain happens to be. Which is a great way to melt a coil. 
+     ...gain happens to be. Which is a great way to melt a coil if it is DC-coupled. 
      data = startForeground(s); %Simultaneous data transmission and collection
      end
 
@@ -30,12 +30,12 @@ Now that the data has been sent to the amplifier, it brings up the question of w
 
 ### Power Transfer
 
-This consideration is fairly straightforward in the sense that all amplifiers have a rating of X Watts, and beyond that, it will either break or severely degrade. Yet, this rating is often heavily caveated. From the Apex PA12A datasheet (a previously used amplifier, but the concept is broadly applicable):
-     "Rating delivered power is highly application dependent and therefore can be misleading. For example, the 125W internal dissipation rating of the PA12 could be expressed as an output rating of 250W for audio (sine wave) or as 440W if using a single-ended DC load. Please note that all vendors rate maximum power using an infinite heatsink".  Read more [Here](https://www.apexanalog.com/resources/appnotes/an11u.pdf)
+Any amplifier has some power rating either explicitly given (e.g. XXX Watts RMS) or implicit in that it can output a certain voltage and current. At the end of the day, this in tandem with the coil properties will determine the maximum drive field. For instance, the OPA549 can output 10A (peak) and we have it operating with a maximum 10V peak (20V pk-pk), so the maximum power delivered is 100W peak (Ipk*Vpk if the load is resistive). If the load is 500mOhms, and has 1mT/amp (example numbers, not based on actual coil) then the maximum current delivered is sqrt(100W/0.5 Ohms), so 14 Amps peak or 14mT. 
 
-Simultaneously, without these specified infinite heat sinks, you can approach the limits of the system by limiting the duty cycle (as is done with this system). With systems such as the Techron 7224/7548 or audio amplifiers like the Crown XTi 2002 (which we have used for the DC Bias) come with built-in thermal regulation and takes the question out of this. 
+There's no beating this and allows the designer to get a pretty good idea of how much field they can expect. This also ignores thermal issues, which can be dealt with if the duty cycle is kept low. 
 
-As with any amplifier, impedance matching is crucial to maximizing power transfer. There have been innumerable written on the topic, but in short, if the load is very high impedance the amplifier is voltage limited, and too low impedance it will be current limited and somewhere in-between is an optimum (often quoted on the datasheet). 
+The filter design includes the impedance matching section and is absolutely critical to reach this maximum. A poor filter design may have an efficiency of 50%, whereas a proper design may have an order of magnitude lower losses.  
+
 
 ### THD+N 
 
@@ -43,7 +43,7 @@ On amplifier datasheets, there is typically a value that quantifies the linearit
 
 ### Voltage Power Supply/Swing
 
-The power supplies for amplifiers such as the Techron or the IPS700 are integrated but for other amplifiers such as drive amplifier we designed require external power supplies. For the design of this drive system, we use a single power supply (as opposed to dual supply. i.e. we provide only +24V, whereas dual power supply would be +12V/-12/GND). This has the advantage of being cheaper/perhaps more spatially efficient (only one supply is needed) at the cost of needing to AC couple the amplifier. 
+The power supplies for amplifiers such as the Techron or the IPS700 are integrated but for other amplifiers such as drive amplifier we designed require external power supplies. For the design of this drive system, we use a single power supply (as opposed to dual supply. i.e. we provide only +24V, whereas dual power supply would be +12V/-12/GND). This has the advantage of being cheaper/perhaps more spatially efficient (only one supply is needed) at the cost of needing to AC couple the amplifier (i.e. use a series capacitor). 
 
 
 ### Other considerations
@@ -52,20 +52,19 @@ The aforementioned parameters are just scratching the surface of what factors pl
 
 ## The filter
 
+See [The page for filter design](https://os-mpi.github.io/MIT-MGH_Drive-Filter/). 
+
 No signal, especially high-power waveforms, will be pure mono-harmonic sinusoids. Besides inherent noise, there is harmonic distortion on the order of 0.1%. Besides the distortions and noise, the other goal of filtering is to reduce the impedance of the load at the driving frequency which limits the burden on the amplifier. 
 
 In the first iteration of this filter, we choose to use a low pass topology allowing the flexibility to drive at a range of frequencies without modifying the hardware and simultaneously applying the near-DC biasing field with the same coil. With this setup, there are a few challenges that immediately arise. First, any DC voltage which (intentionally or not) is outputted from the amplifier will manifest in DC current-- with the NI-DAQ's capacity to crash while outputting (and maintain the output at the last transmitted value) there is a possibility to accidentally send excessive DC current and damage the coils. Second, by employing the drive coil to apply the bias field, there is a tremendous thermal burden on these coils which are quite difficult to cool-- for a simple magnetometry case, we bias from -50mT to +50mT and drive at ~1mT-- with these parameters and the Tx Coil's 2mT/Amp, you need 25amps (~17A RMS) to bias whereas the drive is closer to .5A which would lead to much worse drift issues (plus potential damage).
 Once we settled on a filter that blocks DC current, we choose to have the response enable a range of drive frequencies. For each capacitor combination, there are two resonant frequencies, and the regions between are low impedance enough to drive with low amplitudes. 
 The filter is designed to be fourth-order as it seemed to be the qualitative optimization between cost, complexity, and harmonic attenuation. Spending excessive time optimizing for harmonic attenuation is probably futile if you use the relatively cheap PP-metallized film capacitors because they impart some degree of nonlinearity (discussed slightly more [here](https://github.com/OS-MPI/OS-MPI-Main/wiki/Passive-Component-Selection). For our small-bore imager, we use Celem power capacitors. 
 
-Below are the current filter schematics and filter responses with three different capacitor configurations.
-
-<img src="Figures_For_Wiki/Electrical/txfilter2.png">
-
-<img src="Figures_For_Wiki/Electrical/txfilterschematic2PA2.png">
 
 ## Tx Coil 
  
+* This section is fairly out of date, but will be updated soon. 
+
 The excitation (also called the “Tx” or “Drive” coil) is used to excite the SPIONs with an AC magnetic field and thereby enabling the examination of their behavior. In our case, we chose to use three different drive frequencies (though these values can be modified to fit other applications): 10 kHz, 25 kHz, and 40 kHz. For transmitting these AC fields, a two-layer solenoid coil is used.
 
 The inner diameter was chosen as small as possible to achieve the highest (and most homogenous) possible field inside (homogeneity increases due to smaller edge effects with increasing length-to-diameter ratio). Among the design considerations are the Rx coil must fit into the Tx coil and a smooth, precise movement between these two coils must be possible, thereby allowing maximal cancellation of the feedthrough. To allow for the sample and sample holder to freely fit within the Rx coil, the ID of the first layer was designed at 18mm. The length of the coil was determined in combination with the Rx coil design. The far edges of the gradiometer should be located in 95% (semi-arbitrary value) of the drive field to achieve high attenuation of the feedthrough. With a longer Tx coil, its field around the Rx becomes more homogenous and with this greater cancellation is achieved, alternatively, the two halves of the gradiometer can be separated more which limits the amount of signal picked up in the second half of the gradiometer-- previous simulations have shown this effect to be very minor past ~4 diameter's spacing between sections. With these considerations in mind, we settled for 96mm length.
