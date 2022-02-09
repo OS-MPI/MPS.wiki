@@ -54,11 +54,14 @@ The aforementioned parameters are just scratching the surface of what factors pl
 
 See [The page for filter design](https://os-mpi.github.io/MIT-MGH_Drive-Filter/). 
 
-No signal, especially high-power waveforms, will be pure mono-harmonic sinusoids. Besides inherent noise, there is harmonic distortion on the order of 0.1%. Besides the distortions and noise, the other goal of filtering is to reduce the impedance of the load at the driving frequency which limits the burden on the amplifier. 
+No signal, especially high-power waveforms, will be pure mono-harmonic sinusoids. Besides inherent noise, there is harmonic distortion on the order of 0.1%. Besides the distortions and noise, the other goal of the filtering circuit is to transform the coil's impedance to a value that the amplifier can transfer maximum power into. If the load impedance appears to be too small, the amplifier will be current limited, and it will be voltage limited if the impedance is too high-- the goal is to find the point (or range) where it is equally current and voltage limited. 
 
-In the first iteration of this filter, we choose to use a low pass topology allowing the flexibility to drive at a range of frequencies without modifying the hardware and simultaneously applying the near-DC biasing field with the same coil. With this setup, there are a few challenges that immediately arise. First, any DC voltage which (intentionally or not) is outputted from the amplifier will manifest in DC current-- with the NI-DAQ's capacity to crash while outputting (and maintain the output at the last transmitted value) there is a possibility to accidentally send excessive DC current and damage the coils. Second, by employing the drive coil to apply the bias field, there is a tremendous thermal burden on these coils which are quite difficult to cool-- for a simple magnetometry case, we bias from -50mT to +50mT and drive at ~1mT-- with these parameters and the Tx Coil's 2mT/Amp, you need 25amps (~17A RMS) to bias whereas the drive is closer to .5A which would lead to much worse drift issues (plus potential damage).
-Once we settled on a filter that blocks DC current, we choose to have the response enable a range of drive frequencies. For each capacitor combination, there are two resonant frequencies, and the regions between are low impedance enough to drive with low amplitudes. 
-The filter is designed to be fourth-order as it seemed to be the qualitative optimization between cost, complexity, and harmonic attenuation. Spending excessive time optimizing for harmonic attenuation is probably futile if you use the relatively cheap PP-metallized film capacitors because they impart some degree of nonlinearity (discussed slightly more [here](https://github.com/OS-MPI/OS-MPI-Main/wiki/Passive-Component-Selection). For our small-bore imager, we use Celem power capacitors. 
+
+
+The filter is designed to be a maximally sharp band-pass filter with an additional stage that transforms the impedance. This topology restricts the use to a single narrow frequency range, but it performs very well. Filters that allow for a wide bandwidth will inevitably have less attenuation at the harmonics, be less efficient, and/or more complex. 
+
+We transformer-couple the filter to reduce the common-mode noise and match to the amplifier, and for more details see the page for filter design linked above. In short, by keeping the flux in the core low, it will likely not add any significant distortion.
+ 
 
 
 ## Tx Coil 
