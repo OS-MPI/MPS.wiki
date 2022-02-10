@@ -1,9 +1,10 @@
 # MPS Transmit
+(Currently changing the design, so there may be some inconsitencies, please email me if you want up-to-date information)
 
-* **140 Turns (70 each layer)**
-* **95mm long**
-* **20AWG equivalent Litz Wire**
-* **61.6uH (measured in situ), 0.325 Ohms @10kHz**
+* **70 Turns**
+* **91mm long**
+* **18 AWG magnet wire**
+* **18.4uH, 0.175 Ohms @25kHz (Simulated in FEMM 4.2)**
 
 ## Overview
 The purpose of the transmit system, as the name implies, is to transmit the excitation waveform which in turn magnetizes the particles in such a way that generates the signal of interest. Typically, this is a sinusoidal wave ranging from 1kHz upwards of 70kHz (although 15-35kHz is a more standard range.) Exceptions include [Pulsed-excitation MPI](https://ieeexplore.ieee.org/abstract/document/8638846) (1) but for the purposes of this project, we have limited the scope to sinusoidal excitation. To accomplish this three steps must occur, waveform generation and amplification, filtering, and finally the actual transmission.
@@ -32,14 +33,14 @@ Now that the data has been sent to the amplifier, it brings up the question of w
 
 Any amplifier has some power rating either explicitly given (e.g. XXX Watts RMS) or implicit in that it can output a certain voltage and current. At the end of the day, this in tandem with the coil properties will determine the maximum drive field. For instance, the OPA549 can output 10A (peak) and we have it operating with a maximum 10V peak (20V pk-pk), so the maximum power delivered is 100W peak (Ipk*Vpk if the load is resistive). If the load is 500mOhms, and has 1mT/amp (example numbers, not based on actual coil) then the maximum current delivered is sqrt(100W/0.5 Ohms), so 14 Amps peak or 14mT. 
 
-There's no beating this and allows the designer to get a pretty good idea of how much field they can expect. This also ignores thermal issues, which can be dealt with if the duty cycle is kept low. 
+There's no beating this and allows the designer to get a pretty good idea of how much field they can expect. This also ignores thermal issues, which can be dealt with if the duty cycle is kept low and an appropriate wire size is picked. 
 
 The filter design includes the impedance matching section and is absolutely critical to reach this maximum. A poor filter design may have an efficiency of 50%, whereas a proper design may have an order of magnitude lower losses.  
 
 
 ### THD+N 
 
-On amplifier datasheets, there is typically a value that quantifies the linearity of the system as the Total Harmonic Distortion + Noise. With MPI primarily assessing the harmonic distortion due to particles, having a highly linear amplifier is important. We have found a value of 0.1% to be sufficient because the filter attenuates the harmonic distortion by >40dB past that. The value for THD+N is both a function of frequency and power thus operating point is a consideration. 
+On amplifier datasheets, there is typically a value that quantifies the linearity of the system as the Total Harmonic Distortion + Noise. With MPI primarily assessing the harmonic distortion due to particles, having a highly linear amplifier is important. We have found a value of 0.1% to be sufficient because the filter attenuates the harmonic distortion considerably past that. The value for THD+N is both a function of frequency and power so the operating point must be considered when looking at the specifications. 
 
 ### Voltage Power Supply/Swing
 
@@ -65,18 +66,24 @@ We transformer-couple the filter to reduce the common-mode noise and match to th
 
 
 ## Tx Coil 
- 
-* This section is fairly out of date, but will be updated soon. 
 
-The excitation (also called the “Tx” or “Drive” coil) is used to excite the SPIONs with an AC magnetic field and thereby enabling the examination of their behavior. In our case, we chose to use three different drive frequencies (though these values can be modified to fit other applications): 10 kHz, 25 kHz, and 40 kHz. For transmitting these AC fields, a two-layer solenoid coil is used.
+The excitation (also called the “Tx” or “Drive” coil) is used to excite the SPIONs with an AC magnetic field and thereby enabling the examination of their behavior. In this case, we chose 23.8kHz (1MHz/42) to drive at, to be similar to the drive frequency of the imaging system. There is no reason why 25 kHz couldn't be used.  
 
-The inner diameter was chosen as small as possible to achieve the highest (and most homogenous) possible field inside (homogeneity increases due to smaller edge effects with increasing length-to-diameter ratio). Among the design considerations are the Rx coil must fit into the Tx coil and a smooth, precise movement between these two coils must be possible, thereby allowing maximal cancellation of the feedthrough. To allow for the sample and sample holder to freely fit within the Rx coil, the ID of the first layer was designed at 18mm. The length of the coil was determined in combination with the Rx coil design. The far edges of the gradiometer should be located in 95% (semi-arbitrary value) of the drive field to achieve high attenuation of the feedthrough. With a longer Tx coil, its field around the Rx becomes more homogenous and with this greater cancellation is achieved, alternatively, the two halves of the gradiometer can be separated more which limits the amount of signal picked up in the second half of the gradiometer-- previous simulations have shown this effect to be very minor past ~4 diameter's spacing between sections. With these considerations in mind, we settled for 96mm length.
 
-To achieve a higher field with these given coil parameters, you can increase the turn density. For this, it’s possible to use thinner wire to have more turns per length, but it’s also possible to add more layers. We decided on the thinnest Litz wire we have (~20AWG equivalent). Thinner wire means more resistance and thus more heating, but we decided for the thinner wire as the alternative (more layers) decreases homogeneity, increases cost, and once the heat has accumulated having more layers makes it difficult for heat to dissipate as there is no direct contact with the air. Litz wire is probably the best choice for high frequencies to keep the impedance as low as possible.
+The inner diameter was chosen as small as possible to achieve the highest (and most homogenous) possible field inside (homogeneity increases due to smaller edge effects with increasing length-to-diameter ratio). Among the design considerations are the Rx coil must fit into the Tx coil and a smooth, precise movement between these two coils must be possible, thereby allowing maximal cancellation of the feedthrough. To allow for the sample and sample holder to freely fit within the Rx coil, the ID of the first layer was designed at 21.5 mm. The length of the coil was determined in combination with the Rx coil design. Earlier designs prioritized homogeneity, but axial homogeneity is a bit unnecessary to focus on because there will still be some gradient in the radial direction.
 
-On the note of wire selections, we primarily use Litz wire for AC applications largely for the lower high-frequency impedance, but also because of availability. Though in the case that it isn't available at these drive frequencies and wire diameters Litz wire versus solid wire isn't a major difference -- in fact, a solid wire may be just as good to increased packing density of the conductor. Our coil is 325mOhms at 10kHz and 1.3mm diameter wire of equal length would be 100mOhms according to [this online calculator](http://www.chemandy.com/calculators/round-wire-ac-resistance-calculator.htm) though that does *not* include coil geometry effects such as proximity effect. Using 16AWG magnet wire (1.3mm diameter), a nearly equivalent coil (130 turns) was measured to have 680mOhms-- so despite not being quite as good, the difference is not going to fundamentally alter the project's outcome. 
+The newer design focused on efficiency. The factors which primarily influence the efficiency of any given turn (mT at the sample per unit power in that turn) are: i) turn diameter, ii) Wire diameter and composition (Litz vs magnet), iii) Axial distance from the turn to the sample.
 
-For manufacturing the coil we printed a holder with a track for the wire. We designed two half tubes, also with tracks for winding, which fit over the first wound layer (a "clam-shell" construction). This helps to wind the second layer neatly. On both ends of the half tubes, we filed a bit material down to make sure that the litz wire can be wound from one layer to the next without breaking it (see below). In summary, the procedure to wind the drive coil is: printing all parts, winding the first layer on the main holder, adding the two half tubes and then winding the second layer. To make sure that everything stays in place and doesn’t break, we epoxied the coil.The wound coil is shown in the figures below.
+Turn diameter is critical because if the diameter gets wider, the wire length is longer (more resistance), and it couples much more strongly with the bore inducing more eddy currents. This means the losses go up and field goes down and should be avoided if at all possible. Because of this we removed the second layer from the design as the efficiency of the second layer turns was far lower than the first layer. It also makes it harder for heat to get out.
+
+Wire diameter influences the achievable turn density where smaller wire can have more turns but of course bigger diameters means more copper cross-sectional area. Though, because of the skin (and proximity) effect, beyond about one skin depth (~400um) radius the wire becomes far more resistive. Litz wire (many individually insulated strands) mitigates these effects, but because of imperfect packing density, essentially loses useful copper area. At 25kHz with only one layer Litz wire had very little benefit for a similar cross-sectional area so magnet wire was chosen. Specifically, 18AWG (~1mm diameter) as it is roughly one skin depth radially. 
+
+If the turns are placed far from the sample, they won't contribute to the field at the sample's location. So the turns around the center (far from either the sample or the compensation half of the gradiometer) were not wound. 
+
+### Discussion of old designs:
+
+It is probably useful for the reader to see our old designs to motivate some of the decisions. The first observation is that there are two layers with a plastic spacer. This is not an ideal design because the outer layer is far less efficient (because of its proximity to the tube) but also because it essentially traps the heat in the first layer. More turns also means higher voltages which will couple capacitively to the Rx coil (not ideal). The solenoid is unbroken (turns are the entire length), so the turns in the center don't contribute substantially to field. All things considered, the newer design (picture will be added shortly) increases the efficiency by about a factor of 2.
+
 
 <img src="Figures_For_Wiki/Electrical/Tx_Coil.jpg">
 
