@@ -47,6 +47,10 @@ We transformer-couple the filter to reduce the common-mode noise and match to th
 
 
 
+The topology also allows for inherent stability: without feedback it drifts less than 0.1% over 500 acquisitions
+<img src="Figures_For_Wiki/Electrical/TxImonOverTime-UpdatedFilt.png">
+
+The feedback utilized above is not optimized and causes a slight increase in noise, but it is essentially negligible. 
 
 
 ### Discussion of old designs:
