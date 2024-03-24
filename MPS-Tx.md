@@ -2,7 +2,7 @@
 
 * **44 Turns (22 each half)**
 * **~33 mm long each half**
-* **115/36 AWG Litz**
+* **18 strands of 28 AWG Litz wire**
 * **~60 mΩ, 8 μH @ 23.8 kHz**
 
 ## Overview
