@@ -1,13 +1,42 @@
 # Overview
 
-* *Turns:* (TODO:Need to update)
-* *Wire Size:* (TODO:Need to update)
-* *Length:* (TODO:Need to update) 
-* *DC Resistance:* (TODO: Need to update)
+* *Turns:* 1870
+* *Wire Size:* 16-18 AWG
+* *Length:* 185 mm
+* *Resistance:* 8.89 Ohms at 10 Hz
+* *Inductance:* 72.7 mH at 10 Hz
+* *Sensitivity:* 9.36 mT/Amp
+
 
 The DC bias coil is the keystone component of the magnetometry and relaxometry modes. It enables us to characterize the particles' magnetization response up to much higher amplitudes (+/- ~80mT, but this value varies depending on amplifier selection, heating limits, and duration). The reason it enables this flexibility is that we utilize the context of the coil (high amplitude, low frequency, and high acceptable noise limits) to employ components that would be unacceptable to use for the drive coil. To mitigate heat build-up between layers, we include air-gaps every few layers. 
 
 ## Design
+
+Coil Length: 185 mm 
+
+-----Inner Layers-----
+ID: 41 mm
+OD: 53 mm
+
+5 layers 16 AWG
+130 turns per layer
+
+-----Mid Layers-----
+ID: 66 mm
+OD: 78 mm
+
+2 Layers 16 AWG
+130 turns per layer 
+3 Layers 18 AWG
+160 turns per layer 
+
+-----Outer Layers -----
+ID: 90 mm
+OD: 96 mm 
+
+3 Layers 18 AWG
+160 turns per layer 
+
 
 ### Wire diameter
 
